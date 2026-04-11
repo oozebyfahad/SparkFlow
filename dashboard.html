@@ -558,7 +558,10 @@ body {
         <span class="btn-text">Sign In to Dashboard →</span>
         <span class="btn-loader">Authenticating...</span>
       </button>
-      <div class="login-hint">Demo: press sign in · <strong>No credentials required</strong></div>
+      <div class="login-error" id="login-error" style="display:none;color:#FF4D00;font-size:0.85rem;margin-top:8px;text-align:center;"></div>
+      <div style="margin-top:12px;text-align:center;">
+        <a href="#" onclick="showForgotPassword(event)" style="font-size:0.8rem;color:rgba(244,241,235,0.45);text-decoration:underline;">Forgot password?</a>
+      </div>
     </div>
   </div>
 </div>
@@ -1157,30 +1160,93 @@ document.querySelectorAll('a,button,.sb-item,.report-card,.insight-item,.kpi-car
 });
 
 // Login
-function doLogin() {
+async function doLogin() {
+  const email = document.getElementById('email-input').value.trim();
+  const password = document.getElementById('pass-input').value;
+  const errEl = document.getElementById('login-error');
   const btn = document.getElementById('login-btn');
+
+  errEl.style.display = 'none';
+
+  if (!email || !password) {
+    errEl.textContent = 'Please enter your email and password.';
+    errEl.style.display = 'block';
+    return;
+  }
+
   btn.classList.add('loading');
-  setTimeout(()=>{
+
+  try {
+    const res = await fetch('http://localhost:3001/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Login failed');
+
+    // Store tokens
+    localStorage.setItem('sf_access_token', data.access_token);
+    localStorage.setItem('sf_refresh_token', data.refresh_token);
+    localStorage.setItem('sf_user', JSON.stringify(data.user));
+
+    // Update displayed name if available
+    if (data.user?.full_name) {
+      document.querySelectorAll('.user-name').forEach(el => el.textContent = data.user.full_name);
+    }
+    if (data.user?.company) {
+      document.querySelectorAll('.user-company').forEach(el => el.textContent = data.user.company);
+    }
+
     document.getElementById('login-screen').classList.add('fade-out');
-    setTimeout(()=>{
-      document.getElementById('login-screen').style.display='none';
+    setTimeout(() => {
+      document.getElementById('login-screen').style.display = 'none';
       const dash = document.getElementById('dashboard');
-      dash.style.display='flex';
-      requestAnimationFrame(()=>{ initDashboard(); });
-    },600);
-  },1200);
+      dash.style.display = 'flex';
+      requestAnimationFrame(() => { initDashboard(); });
+    }, 600);
+  } catch(err) {
+    btn.classList.remove('loading');
+    errEl.textContent = err.message || 'Invalid email or password.';
+    errEl.style.display = 'block';
+  }
 }
 
-function doLogout() {
-  document.getElementById('dashboard').style.display='none';
+async function doLogout() {
+  const token = localStorage.getItem('sf_access_token');
+  if (token) {
+    await fetch('http://localhost:3001/api/auth/logout', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${token}` },
+    }).catch(() => {});
+  }
+  localStorage.removeItem('sf_access_token');
+  localStorage.removeItem('sf_refresh_token');
+  localStorage.removeItem('sf_user');
+
+  document.getElementById('dashboard').style.display = 'none';
   const ls = document.getElementById('login-screen');
-  ls.style.display='flex';
+  ls.style.display = 'flex';
   ls.classList.remove('fade-out');
   document.getElementById('login-btn').classList.remove('loading');
+  document.getElementById('pass-input').value = '';
+}
+
+function showForgotPassword(e) {
+  e.preventDefault();
+  const email = document.getElementById('email-input').value.trim();
+  if (!email) { alert('Enter your email address first.'); return; }
+  fetch('http://localhost:3001/api/auth/forgot-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
+  })
+  .then(() => alert('If that email exists, a reset link has been sent.'))
+  .catch(() => alert('Request failed. Please try again.'));
 }
 
 // Enter key on login
-document.getElementById('pass-input').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('pass-input').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 
 // Build sparklines
 function buildSparkline(id, values, color) {
