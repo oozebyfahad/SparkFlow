@@ -1100,16 +1100,37 @@
   }
 
   // Newsletter subscribe
-  document.querySelector('.nl-btn').addEventListener('click', function() {
+  document.querySelector('.nl-btn').addEventListener('click', async function() {
     const input = this.previousElementSibling;
-    if(input.value.includes('@')) {
+    const email = input.value.trim();
+
+    if (!email || !email.includes('@')) {
+      input.style.borderColor = 'rgba(255,77,0,0.5)';
+      setTimeout(() => input.style.borderColor = '', 1500);
+      return;
+    }
+
+    this.textContent = 'Subscribing...';
+    this.disabled = true;
+
+    try {
+      const res = await fetch('http://localhost:3001/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Subscription failed');
+
       this.textContent = '✓ Subscribed!';
       this.style.background = 'var(--black)';
       input.value = '';
       input.placeholder = 'You\'re in! Check your inbox.';
-    } else {
+    } catch(err) {
+      this.textContent = 'Subscribe';
+      this.disabled = false;
       input.style.borderColor = 'rgba(255,77,0,0.5)';
-      setTimeout(()=>input.style.borderColor='',1500);
+      setTimeout(() => input.style.borderColor = '', 1500);
     }
   });
 </script>
