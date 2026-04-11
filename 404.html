@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found · SparkFlow Marketing</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Cabinet+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --lime:#C8FF00; --orange:#FF4D00; --black:#080808; --white:#F4F1EB; --gray:#141414; --muted:#555; --border:rgba(255,255,255,0.06); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Cabinet Grotesk',sans-serif; background:var(--black); color:var(--white); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; cursor:none; }
+
+  #cur { width:10px; height:10px; background:var(--lime); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform .15s,background .2s; }
+  #ring { width:32px; height:32px; border:1.5px solid rgba(200,255,0,.45); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .22s ease; }
+
+  .bg-glow { position:fixed; inset:0; background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(200,255,0,.04) 0%,transparent 70%); pointer-events:none; }
+  .bg-grid { position:fixed; inset:0; background-image:radial-gradient(rgba(200,255,0,.04) 1px,transparent 1px); background-size:48px 48px; pointer-events:none; }
+
+  .container { text-align:center; position:relative; z-index:1; padding:40px 20px; max-width:600px; }
+
+  .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; letter-spacing:-.04em; text-decoration:none; color:var(--white); display:inline-block; margin-bottom:48px; }
+  .logo span { color:var(--lime); }
+
+  .error-num {
+    font-family:'Syne',sans-serif; font-weight:800;
+    font-size:clamp(7rem,20vw,14rem);
+    line-height:1; letter-spacing:-.06em;
+    background:linear-gradient(135deg,var(--lime),rgba(200,255,0,.3));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:8px;
+    animation:float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+  .error-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1.4rem,4vw,2rem); letter-spacing:-.03em; margin-bottom:12px; }
+  .error-desc { font-size:.95rem; color:var(--muted); line-height:1.75; margin-bottom:36px; max-width:440px; margin-left:auto; margin-right:auto; }
+
+  .btn-group { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:48px; }
+  .btn-primary { background:var(--lime); color:var(--black); padding:13px 28px; border-radius:6px; font-family:'Syne',sans-serif; font-weight:800; font-size:.85rem; letter-spacing:.04em; text-transform:uppercase; text-decoration:none; transition:background .2s,transform .2s,box-shadow .2s; }
+  .btn-primary:hover { background:#d4ff1a; transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,255,0,.2); }
+  .btn-ghost { border:1px solid var(--border); color:var(--white); padding:13px 28px; border-radius:6px; font-family:'Syne',sans-serif; font-weight:600; font-size:.85rem; letter-spacing:.04em; text-transform:uppercase; text-decoration:none; transition:border-color .2s,color .2s; }
+  .btn-ghost:hover { border-color:rgba(200,255,0,.3); color:var(--lime); }
+
+  .quick-links { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .ql { font-size:.75rem; color:var(--muted); text-decoration:none; padding:6px 14px; border:1px solid var(--border); border-radius:100px; transition:all .2s; }
+  .ql:hover { border-color:rgba(200,255,0,.2); color:var(--lime); }
+
+  .ai-note { margin-top:36px; display:inline-flex; align-items:center; gap:8px; background:rgba(200,255,0,.07); border:1px solid rgba(200,255,0,.15); padding:10px 18px; border-radius:100px; font-size:.75rem; color:var(--white); }
+  .ai-dot { width:6px; height:6px; background:var(--lime); border-radius:50%; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  @media(max-width:500px) { .btn-group { flex-direction:column; align-items:center; } }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<div id="cur"></div>
+<div id="ring"></div>
+
+<div class="container">
+  <a href="sparkflow.html" class="logo">Spark<span>Flow</span></a>
+
+  <div class="error-num">404</div>
+  <h1 class="error-title">This Page Doesn't Exist</h1>
+  <p class="error-desc">The page you were looking for has either moved, been deleted, or never existed in the first place. Let's get you back somewhere useful.</p>
+
+  <div class="btn-group">
+    <a href="sparkflow.html" class="btn-primary">← Back to Homepage</a>
+    <a href="contact.html" class="btn-ghost">Get In Touch</a>
+  </div>
+
+  <div class="quick-links">
+    <a href="services.html" class="ql">Services</a>
+    <a href="pricing.html" class="ql">Pricing</a>
+    <a href="blog.html" class="ql">Blog</a>
+    <a href="work.html" class="ql">Our Work</a>
+    <a href="dashboard.html" class="ql">Client Login</a>
+  </div>
+
+  <div class="ai-note">
+    <span class="ai-dot"></span>
+    While you're here — get a free AI audit of your business at <a href="contact.html" style="color:var(--lime);margin-left:4px;">sparkflow.co/contact</a>
+  </div>
+</div>
+
+<script>
+  const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+  (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('a').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2)';cur.style.background='var(--orange)';});
+    el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';cur.style.background='var(--lime)';});
+  });
+</script>
+</body>
+</html>

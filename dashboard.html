@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkFlow — Client Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Cabinet+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Cabinet Grotesk',sans-serif;
+  background:#080808;
+  color:#F4F1EB;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+:root {
+  --lime:#C8FF00;
+  --orange:#FF4D00;
+  --pink:#FF2D6B;
+  --blue:#00C2FF;
+  --black:#080808;
+  --white:#F4F1EB;
+  --gray:#111111;
+  --midgray:#1A1A1A;
+  --card:#161616;
+  --border:rgba(255,255,255,0.07);
+  --muted:#555;
+  --muted2:#888;
+}
+
+/* ─── CURSOR ─── */
+#cur { width:8px; height:8px; background:var(--lime); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform .12s, background .2s; }
+#ring { width:28px; height:28px; border:1px solid rgba(200,255,0,.4); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .18s ease; }
+
+/* ─── LOGIN SCREEN ─── */
+#login-screen {
+  position:fixed; inset:0; z-index:1000;
+  background:#080808;
+  display:flex; align-items:center; justify-content:center;
+  transition:opacity .6s ease, transform .6s ease;
+}
+#login-screen.fade-out { opacity:0; transform:scale(1.02); pointer-events:none; }
+
+.login-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 20% 50%, rgba(200,255,0,.05) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 80% 50%, rgba(255,77,0,.05) 0%, transparent 65%);
+}
+.login-grid {
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(200,255,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.025) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+.login-box {
+  position:relative; z-index:1;
+  width:100%; max-width:420px;
+  padding:0 20px;
+}
+.login-logo {
+  font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem;
+  letter-spacing:-.04em; margin-bottom:8px; text-align:center;
+}
+.login-logo span { color:var(--lime); }
+.login-sub { text-align:center; font-size:.82rem; color:var(--muted2); margin-bottom:2.5rem; }
+.login-sub em { color:var(--lime); font-style:normal; font-weight:600; }
+
+.login-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:36px 32px;
+  backdrop-filter:blur(20px);
+}
+.login-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.25rem; margin-bottom:4px; }
+.login-desc { font-size:.78rem; color:var(--muted2); margin-bottom:24px; }
+
+.login-field { margin-bottom:16px; }
+.login-field label { display:block; font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2); margin-bottom:8px; }
+.login-field input {
+  width:100%; background:rgba(255,255,255,.04);
+  border:1px solid var(--border); border-radius:8px;
+  padding:12px 16px; font-family:'Cabinet Grotesk',sans-serif;
+  font-size:.9rem; color:var(--white); outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.login-field input:focus { border-color:rgba(200,255,0,.4); box-shadow:0 0 0 3px rgba(200,255,0,.07); }
+.login-field input::placeholder { color:var(--muted); }
+
+.login-btn {
+  width:100%; padding:14px;
+  background:var(--lime); color:var(--black);
+  border:none; border-radius:8px;
+  font-family:'Syne',sans-serif; font-weight:800;
+  font-size:.88rem; letter-spacing:.04em; text-transform:uppercase;
+  cursor:pointer; margin-top:8px;
+  transition:background .2s, transform .15s, box-shadow .2s;
+  position:relative; overflow:hidden;
+}
+.login-btn:hover { background:#d4ff1a; transform:translateY(-1px); box-shadow:0 8px 24px rgba(200,255,0,.25); }
+.login-btn:active { transform:translateY(0); }
+.login-btn .btn-loader { display:none; }
+.login-btn.loading .btn-text { display:none; }
+.login-btn.loading .btn-loader { display:inline-block; }
+
+.login-hint { text-align:center; font-size:.72rem; color:var(--muted); margin-top:16px; }
+.login-hint strong { color:var(--muted2); }
+
+/* ─── MAIN DASHBOARD ─── */
+#dashboard { display:none; min-height:100vh; }
+#dashboard.visible { display:flex; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width:240px; flex-shrink:0;
+  background:var(--gray);
+  border-right:1px solid var(--border);
+  display:flex; flex-direction:column;
+  position:fixed; top:0; left:0; bottom:0;
+  z-index:50;
+  transition:transform .3s;
+}
+.sb-logo {
+  padding:24px 20px 20px;
+  font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem;
+  letter-spacing:-.04em; border-bottom:1px solid var(--border);
+}
+.sb-logo span { color:var(--lime); }
+.sb-logo small { display:block; font-size:.6rem; color:var(--muted2); font-weight:400; letter-spacing:.08em; text-transform:uppercase; margin-top:2px; }
+
+.sb-section { padding:20px 12px 8px; }
+.sb-section-label { font-size:.58rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding:0 8px; margin-bottom:6px; }
+
+.sb-item {
+  display:flex; align-items:center; gap:10px;
+  padding:9px 12px; border-radius:8px;
+  font-size:.82rem; font-weight:500; color:var(--muted2);
+  cursor:pointer; transition:background .15s, color .15s;
+  text-decoration:none; margin-bottom:2px;
+}
+.sb-item:hover { background:rgba(255,255,255,.05); color:var(--white); }
+.sb-item.active { background:rgba(200,255,0,.1); color:var(--lime); }
+.sb-item.active .sb-icon { color:var(--lime); }
+.sb-icon { font-size:1rem; width:20px; text-align:center; flex-shrink:0; }
+.sb-badge { margin-left:auto; background:var(--lime); color:var(--black); font-size:.55rem; font-weight:800; padding:2px 6px; border-radius:100px; }
+.sb-badge.orange { background:var(--orange); color:#fff; }
+
+.sb-bottom {
+  margin-top:auto; padding:16px 12px;
+  border-top:1px solid var(--border);
+}
+.sb-user { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px; cursor:pointer; transition:background .15s; }
+.sb-user:hover { background:rgba(255,255,255,.05); }
+.sb-avatar {
+  width:34px; height:34px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg,var(--lime),var(--orange));
+  display:flex; align-items:center; justify-content:center;
+  font-size:.85rem; font-weight:700; color:var(--black);
+  font-family:'Syne',sans-serif;
+}
+.sb-user-info { flex:1; overflow:hidden; }
+.sb-user-name { font-size:.8rem; font-weight:700; color:var(--white); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sb-user-plan { font-size:.65rem; color:var(--lime); }
+.sb-logout { font-size:.75rem; color:var(--muted); cursor:pointer; transition:color .2s; }
+.sb-logout:hover { color:var(--pink); }
+
+/* ─── MAIN CONTENT ─── */
+.main {
+  margin-left:240px;
+  flex:1; min-height:100vh;
+  display:flex; flex-direction:column;
+}
+
+/* ─── TOP BAR ─── */
+.topbar {
+  height:64px;
+  background:rgba(8,8,8,.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 32px;
+  position:sticky; top:0; z-index:40;
+}
+.topbar-left { display:flex; align-items:center; gap:16px; }
+.page-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; }
+.breadcrumb { font-size:.72rem; color:var(--muted2); }
+.breadcrumb span { color:var(--lime); }
+
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.date-range {
+  display:flex; align-items:center; gap:8px;
+  background:var(--card); border:1px solid var(--border);
+  padding:7px 14px; border-radius:8px;
+  font-size:.75rem; color:var(--muted2); cursor:pointer;
+  transition:border-color .2s;
+}
+.date-range:hover { border-color:rgba(200,255,0,.2); }
+.date-range .active-range { color:var(--white); font-weight:600; }
+
+.ai-status {
+  display:flex; align-items:center; gap:7px;
+  background:rgba(200,255,0,.08);
+  border:1px solid rgba(200,255,0,.15);
+  padding:7px 14px; border-radius:8px;
+  font-size:.72rem; font-weight:600; color:var(--lime);
+}
+.ai-dot { width:6px; height:6px; background:var(--lime); border-radius:50%; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+.notif-btn {
+  width:34px; height:34px; border-radius:8px;
+  background:var(--card); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:1rem; position:relative;
+  transition:border-color .2s;
+}
+.notif-btn:hover { border-color:rgba(200,255,0,.2); }
+.notif-dot { position:absolute; top:6px; right:6px; width:7px; height:7px; background:var(--orange); border-radius:50%; border:1.5px solid var(--black); }
+
+/* ─── CONTENT AREA ─── */
+.content { padding:28px 32px; flex:1; }
+
+/* ─── GREETING ─── */
+.greeting { margin-bottom:28px; }
+.greeting-top { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+.greeting h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:1.6rem; letter-spacing:-.03em; margin-bottom:4px; }
+.greeting h1 span { color:var(--lime); }
+.greeting p { font-size:.85rem; color:var(--muted2); }
+.refresh-btn {
+  display:flex; align-items:center; gap:7px;
+  background:var(--card); border:1px solid var(--border);
+  padding:9px 16px; border-radius:8px;
+  font-size:.75rem; font-weight:600; color:var(--muted2);
+  cursor:pointer; transition:all .2s; white-space:nowrap;
+}
+.refresh-btn:hover { border-color:rgba(200,255,0,.2); color:var(--lime); }
+
+/* ─── KPI CARDS ─── */
+.kpi-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:var(--border);
+  border-radius:16px; overflow:hidden;
+  margin-bottom:24px;
+}
+.kpi-card {
+  background:var(--card); padding:24px 22px;
+  position:relative; overflow:hidden;
+  transition:background .2s;
+  cursor:default;
+}
+.kpi-card:hover { background:#1c1c1c; }
+.kpi-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  transform:scaleX(0); transform-origin:left; transition:transform .35s;
+}
+.kpi-card:nth-child(1)::after { background:var(--lime); }
+.kpi-card:nth-child(2)::after { background:var(--orange); }
+.kpi-card:nth-child(3)::after { background:var(--blue); }
+.kpi-card:nth-child(4)::after { background:var(--pink); }
+.kpi-card:hover::after { transform:scaleX(1); }
+
+.kpi-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.kpi-label { font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2); }
+.kpi-icon { font-size:1.1rem; opacity:.6; }
+.kpi-value { font-family:'Syne',sans-serif; font-weight:800; font-size:2.2rem; line-height:1; letter-spacing:-.04em; margin-bottom:8px; }
+.kpi-card:nth-child(1) .kpi-value { color:var(--lime); }
+.kpi-card:nth-child(2) .kpi-value { color:var(--orange); }
+.kpi-card:nth-child(3) .kpi-value { color:var(--blue); }
+.kpi-card:nth-child(4) .kpi-value { color:var(--pink); }
+.kpi-change { display:flex; align-items:center; gap:6px; font-size:.75rem; }
+.kpi-change .up { color:#4ade80; font-weight:700; }
+.kpi-change .down { color:var(--pink); font-weight:700; }
+.kpi-change .period { color:var(--muted); }
+
+.kpi-sparkline { margin-top:14px; height:36px; display:flex; align-items:flex-end; gap:3px; }
+.spark-bar { flex:1; border-radius:2px 2px 0 0; opacity:.5; transition:opacity .2s; min-height:4px; }
+.kpi-card:hover .spark-bar { opacity:.8; }
+.kpi-card:nth-child(1) .spark-bar { background:var(--lime); }
+.kpi-card:nth-child(2) .spark-bar { background:var(--orange); }
+.kpi-card:nth-child(3) .spark-bar { background:var(--blue); }
+.kpi-card:nth-child(4) .spark-bar { background:var(--pink); }
+
+/* ─── MAIN GRID ─── */
+.main-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-bottom:20px; }
+.col-2 { grid-column:span 2; }
+.col-1 { grid-column:span 1; }
+
+/* ─── WIDGET BASE ─── */
+.widget {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; overflow:hidden;
+}
+.widget-header {
+  padding:20px 22px 16px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.widget-title { font-family:'Syne',sans-serif; font-weight:700; font-size:.88rem; }
+.widget-sub { font-size:.68rem; color:var(--muted2); margin-top:2px; }
+.widget-action {
+  font-size:.68rem; font-weight:700; color:var(--lime);
+  letter-spacing:.06em; text-transform:uppercase;
+  cursor:pointer; opacity:.7; transition:opacity .2s;
+}
+.widget-action:hover { opacity:1; }
+.widget-body { padding:22px; }
+
+/* ─── REVENUE CHART ─── */
+.chart-area { position:relative; height:200px; display:flex; align-items:flex-end; gap:6px; padding:0 4px; }
+.chart-yaxis {
+  position:absolute; left:0; top:0; bottom:0;
+  display:flex; flex-direction:column; justify-content:space-between;
+  font-size:.6rem; color:var(--muted); width:32px;
+}
+.chart-bars { display:flex; align-items:flex-end; gap:6px; flex:1; padding-left:40px; height:100%; }
+.chart-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end; }
+.chart-bar-wrap { width:100%; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.chart-bar {
+  width:100%; border-radius:4px 4px 0 0;
+  position:relative; transition:opacity .2s;
+  cursor:pointer;
+}
+.chart-bar:hover { opacity:.8; }
+.chart-bar.organic { background:linear-gradient(180deg,var(--lime),rgba(200,255,0,.3)); }
+.chart-bar.paid { background:linear-gradient(180deg,var(--orange),rgba(255,77,0,.3)); }
+.chart-label { font-size:.6rem; color:var(--muted); white-space:nowrap; }
+
+.chart-legend { display:flex; gap:16px; margin-top:12px; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:.72rem; color:var(--muted2); }
+.legend-dot { width:8px; height:8px; border-radius:2px; }
+
+/* ─── LINE CHART (Traffic) ─── */
+.line-chart { height:160px; position:relative; }
+.line-chart svg { width:100%; height:100%; }
+
+/* ─── CHANNEL BREAKDOWN ─── */
+.channel-list { display:flex; flex-direction:column; gap:14px; }
+.channel-item { }
+.channel-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.channel-name { font-size:.8rem; font-weight:600; display:flex; align-items:center; gap:8px; }
+.channel-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.channel-stats { display:flex; align-items:center; gap:10px; }
+.channel-pct { font-family:'Syne',sans-serif; font-weight:700; font-size:.85rem; }
+.channel-val { font-size:.72rem; color:var(--muted2); }
+.channel-bar-track { height:4px; background:rgba(255,255,255,.06); border-radius:100px; overflow:hidden; }
+.channel-bar-fill { height:100%; border-radius:100px; transition:width 1s cubic-bezier(.4,0,.2,1); }
+
+/* ─── AI INSIGHTS ─── */
+.insight-list { display:flex; flex-direction:column; gap:12px; }
+.insight-item {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:14px; border-radius:10px;
+  background:rgba(255,255,255,.03);
+  border:1px solid transparent;
+  transition:border-color .2s, background .2s;
+  cursor:pointer;
+}
+.insight-item:hover { background:rgba(255,255,255,.05); border-color:var(--border); }
+.insight-item.positive { border-color:rgba(200,255,0,.1); background:rgba(200,255,0,.04); }
+.insight-item.warning { border-color:rgba(255,77,0,.1); background:rgba(255,77,0,.04); }
+.insight-item.info { border-color:rgba(0,194,255,.1); background:rgba(0,194,255,.04); }
+.insight-icon { font-size:1.1rem; flex-shrink:0; margin-top:1px; }
+.insight-text { flex:1; }
+.insight-title { font-size:.82rem; font-weight:600; margin-bottom:3px; }
+.insight-desc { font-size:.72rem; color:var(--muted2); line-height:1.6; }
+.insight-action { font-size:.65rem; font-weight:700; color:var(--lime); text-transform:uppercase; letter-spacing:.06em; margin-top:6px; cursor:pointer; }
+.insight-item.warning .insight-action { color:var(--orange); }
+.insight-item.info .insight-action { color:var(--blue); }
+
+/* ─── CAMPAIGN TABLE ─── */
+.campaign-table { width:100%; border-collapse:collapse; }
+.campaign-table th {
+  text-align:left; font-size:.62rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+  padding:0 16px 12px; border-bottom:1px solid var(--border);
+}
+.campaign-table th:not(:first-child) { text-align:right; }
+.campaign-table td {
+  padding:13px 16px; font-size:.8rem;
+  border-bottom:1px solid rgba(255,255,255,.03);
+  vertical-align:middle;
+}
+.campaign-table tr:last-child td { border-bottom:none; }
+.campaign-table tr:hover td { background:rgba(255,255,255,.02); }
+.campaign-table td:not(:first-child) { text-align:right; }
+
+.camp-name { font-weight:600; color:var(--white); }
+.camp-platform { display:flex; align-items:center; gap:6px; font-size:.72rem; color:var(--muted2); margin-top:2px; }
+.camp-plat-icon { font-size:.8rem; }
+.status-badge { display:inline-block; padding:3px 10px; border-radius:100px; font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.status-live { background:rgba(200,255,0,.12); color:var(--lime); border:1px solid rgba(200,255,0,.2); }
+.status-paused { background:rgba(255,77,0,.1); color:var(--orange); border:1px solid rgba(255,77,0,.2); }
+.status-review { background:rgba(0,194,255,.1); color:var(--blue); border:1px solid rgba(0,194,255,.2); }
+.roas-val { font-family:'Syne',sans-serif; font-weight:700; }
+.roas-good { color:var(--lime); }
+.roas-ok { color:var(--blue); }
+.roas-low { color:var(--orange); }
+.spend-val { color:var(--white); }
+.trend-up { color:#4ade80; font-size:.72rem; }
+.trend-down { color:var(--pink); font-size:.72rem; }
+
+/* ─── BOTTOM GRID ─── */
+.bottom-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-bottom:20px; }
+
+/* ─── GOAL TRACKER ─── */
+.goal-list { display:flex; flex-direction:column; gap:18px; }
+.goal-item { }
+.goal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.goal-name { font-size:.82rem; font-weight:600; }
+.goal-numbers { font-size:.75rem; color:var(--muted2); }
+.goal-numbers strong { color:var(--white); }
+.goal-track { height:6px; background:rgba(255,255,255,.06); border-radius:100px; overflow:hidden; position:relative; }
+.goal-fill { height:100%; border-radius:100px; transition:width 1.2s cubic-bezier(.4,0,.2,1); position:relative; }
+.goal-fill::after { content:''; position:absolute; top:0; right:0; bottom:0; width:4px; border-radius:100px; background:rgba(255,255,255,.6); }
+.goal-footer { display:flex; align-items:center; justify-content:space-between; margin-top:6px; }
+.goal-pct { font-family:'Syne',sans-serif; font-weight:700; font-size:.8rem; }
+.goal-eta { font-size:.65rem; color:var(--muted2); }
+
+/* ─── TOP PAGES ─── */
+.pages-list { display:flex; flex-direction:column; }
+.page-row {
+  display:flex; align-items:center; gap:12px;
+  padding:11px 0; border-bottom:1px solid rgba(255,255,255,.03);
+}
+.page-row:last-child { border-bottom:none; }
+.page-rank { font-family:'Syne',sans-serif; font-weight:800; font-size:.8rem; color:var(--muted); width:20px; flex-shrink:0; }
+.page-info { flex:1; overflow:hidden; }
+.page-path { font-size:.8rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.page-views { font-size:.68rem; color:var(--muted2); }
+.page-bar-wrap { width:80px; }
+.page-bar-bg { height:4px; background:rgba(255,255,255,.06); border-radius:100px; }
+.page-bar-fill { height:100%; border-radius:100px; background:var(--lime); opacity:.6; }
+
+/* ─── AI SCORE ─── */
+.ai-score-ring {
+  display:flex; flex-direction:column; align-items:center;
+  padding:8px 0 16px;
+}
+.ring-wrap { position:relative; width:140px; height:140px; }
+.ring-wrap svg { transform:rotate(-90deg); }
+.ring-center {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+.ring-score { font-family:'Syne',sans-serif; font-weight:800; font-size:2.2rem; line-height:1; color:var(--lime); }
+.ring-label { font-size:.6rem; color:var(--muted2); text-transform:uppercase; letter-spacing:.08em; margin-top:3px; }
+
+.score-breakdown { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; width:100%; }
+.score-item { background:rgba(255,255,255,.03); border-radius:8px; padding:10px 12px; text-align:center; }
+.score-item-val { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; }
+.score-item-lbl { font-size:.58rem; color:var(--muted2); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+.score-item:nth-child(1) .score-item-val { color:var(--lime); }
+.score-item:nth-child(2) .score-item-val { color:var(--orange); }
+.score-item:nth-child(3) .score-item-val { color:var(--blue); }
+.score-item:nth-child(4) .score-item-val { color:var(--pink); }
+
+/* ─── RECENT ACTIVITY ─── */
+.activity-list { display:flex; flex-direction:column; }
+.activity-item {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:12px 0; border-bottom:1px solid rgba(255,255,255,.03);
+}
+.activity-item:last-child { border-bottom:none; }
+.act-icon {
+  width:30px; height:30px; border-radius:8px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:.85rem;
+}
+.act-icon-lime { background:rgba(200,255,0,.1); }
+.act-icon-orange { background:rgba(255,77,0,.1); }
+.act-icon-blue { background:rgba(0,194,255,.1); }
+.act-icon-pink { background:rgba(255,45,107,.1); }
+.act-body { flex:1; }
+.act-title { font-size:.8rem; font-weight:600; margin-bottom:2px; }
+.act-desc { font-size:.7rem; color:var(--muted2); line-height:1.5; }
+.act-time { font-size:.65rem; color:var(--muted); flex-shrink:0; margin-top:2px; }
+
+/* ─── REPORT SECTION ─── */
+.report-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
+.report-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:24px;
+  display:flex; align-items:center; gap:18px;
+  cursor:pointer; transition:border-color .25s, transform .25s;
+}
+.report-card:hover { border-color:rgba(200,255,0,.2); transform:translateY(-3px); }
+.report-icon {
+  width:52px; height:52px; border-radius:12px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:1.4rem;
+}
+.ri-lime { background:rgba(200,255,0,.1); border:1px solid rgba(200,255,0,.15); }
+.ri-orange { background:rgba(255,77,0,.1); border:1px solid rgba(255,77,0,.15); }
+.ri-blue { background:rgba(0,194,255,.1); border:1px solid rgba(0,194,255,.15); }
+.ri-pink { background:rgba(255,45,107,.1); border:1px solid rgba(255,45,107,.15); }
+.report-info { flex:1; }
+.report-name { font-family:'Syne',sans-serif; font-weight:700; font-size:.9rem; margin-bottom:4px; }
+.report-meta { font-size:.7rem; color:var(--muted2); }
+.report-arrow { font-size:1rem; color:var(--muted); transition:color .2s, transform .2s; }
+.report-card:hover .report-arrow { color:var(--lime); transform:translateX(4px); }
+
+/* ─── ANIMATED NUMBER ─── */
+.anim-num { transition:opacity .3s; }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity .5s ease,transform .5s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-d1 { transition-delay:.05s; }
+.reveal-d2 { transition-delay:.1s; }
+.reveal-d3 { transition-delay:.15s; }
+.reveal-d4 { transition-delay:.2s; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1200px) {
+  .main-grid { grid-template-columns:1fr 1fr; }
+  .col-2 { grid-column:span 2; }
+  .kpi-grid { grid-template-columns:1fr 1fr; }
+  .bottom-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:900px) {
+  .sidebar { transform:translateX(-100%); }
+  .main { margin-left:0; }
+  .bottom-grid { grid-template-columns:1fr; }
+  .report-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="ring"></div>
+
+<!-- ═══════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-grid"></div>
+  <div class="login-box">
+    <div class="login-logo">Spark<span>Flow</span></div>
+    <div class="login-sub">Client Portal · <em>AI-Powered Analytics</em></div>
+    <div class="login-card">
+      <div class="login-title">Welcome back</div>
+      <div class="login-desc">Sign in to view your campaign dashboard</div>
+      <div class="login-field">
+        <label>Email Address</label>
+        <input type="email" id="email-input" placeholder="you@company.com" value="client@novanest.co">
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <input type="password" id="pass-input" placeholder="••••••••" value="••••••••">
+      </div>
+      <button class="login-btn" id="login-btn" onclick="doLogin()">
+        <span class="btn-text">Sign In to Dashboard →</span>
+        <span class="btn-loader">Authenticating...</span>
+      </button>
+      <div class="login-hint">Demo: press sign in · <strong>No credentials required</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DASHBOARD
+═══════════════════════════════════════ -->
+<div id="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      Spark<span>Flow</span>
+      <small>Client Dashboard</small>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Overview</div>
+      <a class="sb-item active">
+        <span class="sb-icon">📊</span> Dashboard
+      </a>
+      <a class="sb-item">
+        <span class="sb-icon">🤖</span> AI Insights
+        <span class="sb-badge">3</span>
+      </a>
+      <a class="sb-item">
+        <span class="sb-icon">📈</span> Analytics
+      </a>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Campaigns</div>
+      <a class="sb-item">
+        <span class="sb-icon">🎯</span> Active Campaigns
+        <span class="sb-badge orange">4</span>
+      </a>
+      <a class="sb-item">
+        <span class="sb-icon">📝</span> Creative Assets
+      </a>
+      <a class="sb-item">
+        <span class="sb-icon">🧪</span> A/B Tests
+      </a>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Channels</div>
+      <a class="sb-item"><span class="sb-icon">📱</span> Meta Ads</a>
+      <a class="sb-item"><span class="sb-icon">🔍</span> Google Ads</a>
+      <a class="sb-item"><span class="sb-icon">✉️</span> Email</a>
+      <a class="sb-item"><span class="sb-icon">🌐</span> SEO</a>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Reports</div>
+      <a class="sb-item"><span class="sb-icon">📄</span> Monthly Report</a>
+      <a class="sb-item"><span class="sb-icon">🔮</span> AI Audit</a>
+      <a class="sb-item"><span class="sb-icon">⚙️</span> Settings</a>
+    </div>
+
+    <div class="sb-bottom">
+      <div class="sb-user">
+        <div class="sb-avatar">AN</div>
+        <div class="sb-user-info">
+          <div class="sb-user-name">Aisha Rauf</div>
+          <div class="sb-user-plan">⚡ Accelerate Plan</div>
+        </div>
+      </div>
+      <div style="padding:6px 12px 0;">
+        <span class="sb-logout" onclick="doLogout()">← Sign Out</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div>
+          <div class="page-title">Dashboard</div>
+          <div class="breadcrumb">SparkFlow / <span>NovaNest</span></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="date-range">
+          📅 <span class="active-range">Mar 1 — Mar 17, 2025</span>
+        </div>
+        <div class="ai-status">
+          <div class="ai-dot"></div>
+          AI Engine Active
+        </div>
+        <div class="notif-btn">🔔<div class="notif-dot"></div></div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- GREETING -->
+      <div class="greeting reveal">
+        <div class="greeting-top">
+          <div>
+            <h1>Good morning, <span>Aisha</span> 👋</h1>
+            <p>Here's how NovaNest is performing. AI ran 14 optimisations overnight.</p>
+          </div>
+          <button class="refresh-btn">🔄 Refresh Data</button>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid reveal reveal-d1">
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <div class="kpi-label">Total Revenue</div>
+            <div class="kpi-icon">💰</div>
+          </div>
+          <div class="kpi-value" id="kpi-revenue">$24,810</div>
+          <div class="kpi-change"><span class="up">↑ 18.4%</span><span class="period">vs last month</span></div>
+          <div class="kpi-sparkline" id="sp1"></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <div class="kpi-label">Ad Spend</div>
+            <div class="kpi-icon">📤</div>
+          </div>
+          <div class="kpi-value">$3,840</div>
+          <div class="kpi-change"><span class="up">↑ 5.2%</span><span class="period">vs last month</span></div>
+          <div class="kpi-sparkline" id="sp2"></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <div class="kpi-label">Website Sessions</div>
+            <div class="kpi-icon">👥</div>
+          </div>
+          <div class="kpi-value">12,490</div>
+          <div class="kpi-change"><span class="up">↑ 31.7%</span><span class="period">vs last month</span></div>
+          <div class="kpi-sparkline" id="sp3"></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <div class="kpi-label">Conv. Rate</div>
+            <div class="kpi-icon">🎯</div>
+          </div>
+          <div class="kpi-value">4.2%</div>
+          <div class="kpi-change"><span class="down">↓ 0.3%</span><span class="period">vs last month</span></div>
+          <div class="kpi-sparkline" id="sp4"></div>
+        </div>
+
+      </div>
+
+      <!-- MAIN GRID ROW 1 -->
+      <div class="main-grid">
+
+        <!-- REVENUE CHART -->
+        <div class="widget col-2 reveal reveal-d1">
+          <div class="widget-header">
+            <div>
+              <div class="widget-title">Revenue by Channel</div>
+              <div class="widget-sub">Organic vs Paid · Last 6 months</div>
+            </div>
+            <div class="widget-action">Export ↗</div>
+          </div>
+          <div class="widget-body">
+            <div class="chart-area">
+              <div class="chart-yaxis">
+                <span>$30k</span><span>$20k</span><span>$10k</span><span>$0</span>
+              </div>
+              <div class="chart-bars" id="rev-chart"></div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--lime)"></div>Organic</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Paid</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHANNEL BREAKDOWN -->
+        <div class="widget col-1 reveal reveal-d2">
+          <div class="widget-header">
+            <div>
+              <div class="widget-title">Traffic Sources</div>
+              <div class="widget-sub">This month</div>
+            </div>
+            <div class="widget-action">Details</div>
+          </div>
+          <div class="widget-body">
+            <div class="channel-list">
+              <div class="channel-item">
+                <div class="channel-top">
+                  <div class="channel-name"><div class="channel-dot" style="background:var(--lime)"></div>Organic Search</div>
+                  <div class="channel-stats"><span class="channel-pct" style="color:var(--lime)">38%</span><span class="channel-val">4,746</span></div>
+                </div>
+                <div class="channel-bar-track"><div class="channel-bar-fill" style="width:38%;background:var(--lime)"></div></div>
+              </div>
+              <div class="channel-item">
+                <div class="channel-top">
+                  <div class="channel-name"><div class="channel-dot" style="background:var(--orange)"></div>Meta Ads</div>
+                  <div class="channel-stats"><span class="channel-pct" style="color:var(--orange)">29%</span><span class="channel-val">3,622</span></div>
+                </div>
+                <div class="channel-bar-track"><div class="channel-bar-fill" style="width:29%;background:var(--orange)"></div></div>
+              </div>
+              <div class="channel-item">
+                <div class="channel-top">
+                  <div class="channel-name"><div class="channel-dot" style="background:var(--blue)"></div>Direct</div>
+                  <div class="channel-stats"><span class="channel-pct" style="color:var(--blue)">18%</span><span class="channel-val">2,248</span></div>
+                </div>
+                <div class="channel-bar-track"><div class="channel-bar-fill" style="width:18%;background:var(--blue)"></div></div>
+              </div>
+              <div class="channel-item">
+                <div class="channel-top">
+                  <div class="channel-name"><div class="channel-dot" style="background:var(--pink)"></div>Email</div>
+                  <div class="channel-stats"><span class="channel-pct" style="color:var(--pink)">10%</span><span class="channel-val">1,249</span></div>
+                </div>
+                <div class="channel-bar-track"><div class="channel-bar-fill" style="width:10%;background:var(--pink)"></div></div>
+              </div>
+              <div class="channel-item">
+                <div class="channel-top">
+                  <div class="channel-name"><div class="channel-dot" style="background:#888"></div>Other</div>
+                  <div class="channel-stats"><span class="channel-pct" style="color:#888">5%</span><span class="channel-val">625</span></div>
+                </div>
+                <div class="channel-bar-track"><div class="channel-bar-fill" style="width:5%;background:#888"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MAIN GRID ROW 2 -->
+      <div class="main-grid">
+
+        <!-- CAMPAIGN TABLE -->
+        <div class="widget col-2 reveal reveal-d1">
+          <div class="widget-header">
+            <div>
+              <div class="widget-title">Active Campaigns</div>
+              <div class="widget-sub">AI-optimised · Updated 2 hours ago</div>
+            </div>
+            <div class="widget-action">View All</div>
+          </div>
+          <div class="widget-body" style="padding:0;">
+            <table class="campaign-table">
+              <thead>
+                <tr>
+                  <th>Campaign</th>
+                  <th>Status</th>
+                  <th>Spend</th>
+                  <th>Revenue</th>
+                  <th>ROAS</th>
+                  <th>Trend</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="camp-name">NovaNest — Spring Launch</div>
+                    <div class="camp-platform"><span class="camp-plat-icon">📱</span>Meta Ads</div>
+                  </td>
+                  <td><span class="status-badge status-live">Live</span></td>
+                  <td class="spend-val">$1,240</td>
+                  <td>$7,820</td>
+                  <td><span class="roas-val roas-good">6.3×</span></td>
+                  <td><span class="trend-up">↑ 12%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="camp-name">Brand Awareness — Q1</div>
+                    <div class="camp-platform"><span class="camp-plat-icon">🔍</span>Google Ads</div>
+                  </td>
+                  <td><span class="status-badge status-live">Live</span></td>
+                  <td class="spend-val">$980</td>
+                  <td>$4,115</td>
+                  <td><span class="roas-val roas-ok">4.2×</span></td>
+                  <td><span class="trend-up">↑ 7%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="camp-name">Retargeting — Cart Abandon</div>
+                    <div class="camp-platform"><span class="camp-plat-icon">📱</span>Meta Ads</div>
+                  </td>
+                  <td><span class="status-badge status-live">Live</span></td>
+                  <td class="spend-val">$620</td>
+                  <td>$5,240</td>
+                  <td><span class="roas-val roas-good">8.5×</span></td>
+                  <td><span class="trend-up">↑ 22%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="camp-name">Competitor Keywords</div>
+                    <div class="camp-platform"><span class="camp-plat-icon">🔍</span>Google Ads</div>
+                  </td>
+                  <td><span class="status-badge status-review">In Review</span></td>
+                  <td class="spend-val">$410</td>
+                  <td>$1,180</td>
+                  <td><span class="roas-val roas-low">2.9×</span></td>
+                  <td><span class="trend-down">↓ 4%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- AI INSIGHTS -->
+        <div class="widget col-1 reveal reveal-d2">
+          <div class="widget-header">
+            <div>
+              <div class="widget-title">🤖 AI Insights</div>
+              <div class="widget-sub">3 new recommendations</div>
+            </div>
+            <div class="widget-action">View All</div>
+          </div>
+          <div class="widget-body">
+            <div class="insight-list">
+              <div class="insight-item positive">
+                <div class="insight-icon">🚀</div>
+                <div class="insight-text">
+                  <div class="insight-title">Retargeting ROAS up 22%</div>
+                  <div class="insight-desc">Cart abandonment campaign is performing above target. AI recommends increasing daily budget by $150.</div>
+                  <div class="insight-action">Apply Budget Increase →</div>
+                </div>
+              </div>
+              <div class="insight-item warning">
+                <div class="insight-icon">⚠️</div>
+                <div class="insight-text">
+                  <div class="insight-title">Competitor Keywords underperforming</div>
+                  <div class="insight-desc">2.9× ROAS is below your 3.5× target. AI has paused 3 low-performing ad groups for review.</div>
+                  <div class="insight-action">Review Suggestions →</div>
+                </div>
+              </div>
+              <div class="insight-item info">
+                <div class="insight-icon">💡</div>
+                <div class="insight-text">
+                  <div class="insight-title">Email open rate opportunity</div>
+                  <div class="insight-desc">Your Tuesday sends outperform Thursday by 34%. AI suggests shifting campaign schedule.</div>
+                  <div class="insight-action">Update Schedule →</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM GRID -->
+      <div class="bottom-grid">
+
+        <!-- GOAL TRACKER -->
+        <div class="widget reveal reveal-d1">
+          <div class="widget-header">
+            <div>
+              <div class="widget-title">Monthly Goals</div>
+              <div class="widget-sub">March 2025 targets</div>
+            </div>
+          </div>
+          <div class="widget-body">
+            <div class="goal-list">
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-name">Monthly Revenue</div>
+                  <div class="goal-numbers"><strong>$24,810</strong> / $30,000</div>
+                </div>
+                <div class="goal-track"><div class="goal-fill" style="width:82.7%;background:linear-gradient(90deg,var(--lime),#a8e600)"></div></div>
+                <div class="goal-footer"><div class="goal-pct" style="color:var(--lime)">82.7%</div><div class="goal-eta">On track</div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-name">New Customers</div>
+                  <div class="goal-numbers"><strong>184</strong> / 250</div>
+                </div>
+                <div class="goal-track"><div class="goal-fill" style="width:73.6%;background:linear-gradient(90deg,var(--orange),#ff8040)"></div></div>
+                <div class="goal-footer"><div class="goal-pct" style="color:var(--orange)">73.6%</div><div class="goal-eta">Needs attention</div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-name">Email Subscribers</div>
+                  <div class="goal-numbers"><strong>2,840</strong> / 3,000</div>
+                </div>
+                <div class="goal-track"><div class="goal-fill" style="width:94.7%;background:linear-gradient(90deg,var(--blue),#40d0ff)"></div></div>
+                <div class="goal-footer"><div class="goal-pct" style="color:var(--blue)">94.7%</div><div class="goal-eta">Almost there!</div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <div class="goal-name">Overall ROAS Target</div>
+                  <div class="goal-numbers"><strong>5.8×</strong> / 5.0× target</div>
+                </div>
+                <div class="goal-track"><div class="goal-fill" style="width:100%;background:linear-gradient(90deg,var(--pink),#ff6b90)"></div></div>
+                <div class="goal-footer"><div class="goal-pct" style="color:var(--pink)">✓ Exceeded</div><div class="goal-eta">Great work</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP PAGES -->
+        <div class="widget reveal reveal-d2">
+          <div class="widget-header">
+            <div>
+              <div class="widget-title">Top Pages</div>
+              <div class="widget-sub">By sessions this month</div>
+            </div>
+            <div class="widget-action">Analytics ↗</div>
+          </div>
+          <div class="widget-body" style="padding:16px 22px;">
+            <div class="pages-list">
+              <div class="page-row">
+                <div class="page-rank">#1</div>
+                <div class="page-info"><div class="page-path">/ (Homepage)</div><div class="page-views">4,210 sessions · 2:14 avg</div></div>
+                <div class="page-bar-wrap"><div class="page-bar-bg"><div class="page-bar-fill" style="width:100%"></div></div></div>
+              </div>
+              <div class="page-row">
+                <div class="page-rank">#2</div>
+                <div class="page-info"><div class="page-path">/products/spring-collection</div><div class="page-views">2,840 sessions · 3:42 avg</div></div>
+                <div class="page-bar-wrap"><div class="page-bar-bg"><div class="page-bar-fill" style="width:67%"></div></div></div>
+              </div>
+              <div class="page-row">
+                <div class="page-rank">#3</div>
+                <div class="page-info"><div class="page-path">/checkout</div><div class="page-views">1,920 sessions · 4:10 avg</div></div>
+                <div class="page-bar-wrap"><div class="page-bar-bg"><div class="page-bar-fill" style="width:46%"></div></div></div>
+              </div>
+              <div class="page-row">
+                <div class="page-rank">#4</div>
+                <div class="page-info"><div class="page-path">/about</div><div class="page-views">1,340 sessions · 1:52 avg</div></div>
+                <div class="page-bar-wrap"><div class="page-bar-bg"><div class="page-bar-fill" style="width:32%"></div></div></div>
+              </div>
+              <div class="page-row">
+                <div class="page-rank">#5</div>
+                <div class="page-info"><div class="page-path">/blog/style-guide-2025</div><div class="page-views">890 sessions · 5:08 avg</div></div>
+                <div class="page-bar-wrap"><div class="page-bar-bg"><div class="page-bar-fill" style="width:21%"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI HEALTH SCORE -->
+        <div class="widget reveal reveal-d3">
+          <div class="widget-header">
+            <div>
+              <div class="widget-title">AI Health Score</div>
+              <div class="widget-sub">Powered by SparkFlow Engine</div>
+            </div>
+          </div>
+          <div class="widget-body">
+            <div class="ai-score-ring">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 140 140">
+                  <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="10"/>
+                  <circle cx="70" cy="70" r="58" fill="none" stroke="url(#scoreGrad)" stroke-width="10"
+                    stroke-dasharray="364.4" stroke-dashoffset="65.6" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#C8FF00"/>
+                      <stop offset="100%" stop-color="#FF4D00"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-score">82</div>
+                  <div class="ring-label">/ 100</div>
+                </div>
+              </div>
+              <div class="score-breakdown">
+                <div class="score-item">
+                  <div class="score-item-val">91</div>
+                  <div class="score-item-lbl">SEO</div>
+                </div>
+                <div class="score-item">
+                  <div class="score-item-val">78</div>
+                  <div class="score-item-lbl">Paid Ads</div>
+                </div>
+                <div class="score-item">
+                  <div class="score-item-val">86</div>
+                  <div class="score-item-lbl">Email</div>
+                </div>
+                <div class="score-item">
+                  <div class="score-item-val">74</div>
+                  <div class="score-item-lbl">Social</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- REPORTS SECTION -->
+      <div class="reveal">
+        <div style="font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:1rem;">Your Reports</div>
+        <div class="report-grid">
+          <div class="report-card">
+            <div class="report-icon ri-lime">📊</div>
+            <div class="report-info">
+              <div class="report-name">March 2025 Performance Report</div>
+              <div class="report-meta">Generated Mar 15, 2025 · AI-powered · 12 pages</div>
+            </div>
+            <div class="report-arrow">→</div>
+          </div>
+          <div class="report-card">
+            <div class="report-icon ri-orange">🤖</div>
+            <div class="report-info">
+              <div class="report-name">AI Brand Audit — NovaNest</div>
+              <div class="report-meta">Generated Feb 28, 2025 · Competitor analysis included</div>
+            </div>
+            <div class="report-arrow">→</div>
+          </div>
+          <div class="report-card">
+            <div class="report-icon ri-blue">🔍</div>
+            <div class="report-info">
+              <div class="report-name">SEO Opportunity Report</div>
+              <div class="report-meta">Generated Mar 10, 2025 · 14 keyword opportunities</div>
+            </div>
+            <div class="report-arrow">→</div>
+          </div>
+          <div class="report-card">
+            <div class="report-icon ri-pink">✉️</div>
+            <div class="report-info">
+              <div class="report-name">Email Campaign Analysis</div>
+              <div class="report-meta">Generated Mar 12, 2025 · 6 flow improvements suggested</div>
+            </div>
+            <div class="report-arrow">→</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT ACTIVITY -->
+      <div class="widget reveal" style="margin-top:20px; margin-bottom:40px;">
+        <div class="widget-header">
+          <div>
+            <div class="widget-title">Recent AI Activity</div>
+            <div class="widget-sub">Automated actions in the last 24 hours</div>
+          </div>
+          <div class="widget-action">View Log</div>
+        </div>
+        <div class="widget-body" style="padding:8px 22px;">
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="act-icon act-icon-lime">⚡</div>
+              <div class="act-body">
+                <div class="act-title">Budget reallocated — Meta Retargeting</div>
+                <div class="act-desc">AI increased daily budget from $18 to $24 after detecting strong ROAS signal in evening traffic.</div>
+              </div>
+              <div class="act-time">2h ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="act-icon act-icon-orange">🔍</div>
+              <div class="act-body">
+                <div class="act-title">3 underperforming ad groups paused</div>
+                <div class="act-desc">Competitor keyword campaign had 3 groups below 2.0× ROAS threshold. Paused and flagged for review.</div>
+              </div>
+              <div class="act-time">5h ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="act-icon act-icon-blue">📝</div>
+              <div class="act-body">
+                <div class="act-title">5 new ad copy variants generated</div>
+                <div class="act-desc">AI created fresh creative variations for Spring Launch campaign using top-performing messaging patterns.</div>
+              </div>
+              <div class="act-time">9h ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="act-icon act-icon-pink">✉️</div>
+              <div class="act-body">
+                <div class="act-title">Email send-time optimised</div>
+                <div class="act-desc">AI detected Tuesday 9am outperforms Thursday 3pm by 34% open rate. Next campaign rescheduled.</div>
+              </div>
+              <div class="act-time">14h ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="act-icon act-icon-lime">📊</div>
+              <div class="act-body">
+                <div class="act-title">Weekly performance report generated</div>
+                <div class="act-desc">Full AI analysis complete. Revenue up 18.4%, ROAS target exceeded. Report available in your downloads.</div>
+              </div>
+              <div class="act-time">1d ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main><!-- /main -->
+</div><!-- /dashboard -->
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.sb-item,.report-card,.insight-item,.kpi-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2)';cur.style.background='var(--orange)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';cur.style.background='var(--lime)';});
+});
+
+// Login
+function doLogin() {
+  const btn = document.getElementById('login-btn');
+  btn.classList.add('loading');
+  setTimeout(()=>{
+    document.getElementById('login-screen').classList.add('fade-out');
+    setTimeout(()=>{
+      document.getElementById('login-screen').style.display='none';
+      const dash = document.getElementById('dashboard');
+      dash.style.display='flex';
+      requestAnimationFrame(()=>{ initDashboard(); });
+    },600);
+  },1200);
+}
+
+function doLogout() {
+  document.getElementById('dashboard').style.display='none';
+  const ls = document.getElementById('login-screen');
+  ls.style.display='flex';
+  ls.classList.remove('fade-out');
+  document.getElementById('login-btn').classList.remove('loading');
+}
+
+// Enter key on login
+document.getElementById('pass-input').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+// Build sparklines
+function buildSparkline(id, values, color) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  const max = Math.max(...values);
+  values.forEach((v,i)=>{
+    const bar = document.createElement('div');
+    bar.className = 'spark-bar';
+    const h = Math.max(4, Math.round((v/max)*36));
+    bar.style.height = h+'px';
+    el.appendChild(bar);
+  });
+}
+
+// Build revenue chart
+function buildRevenueChart() {
+  const data = [
+    {m:'Oct',org:8200,paid:5100},
+    {m:'Nov',org:9400,paid:6200},
+    {m:'Dec',org:13800,paid:8900},
+    {m:'Jan',org:11200,paid:7400},
+    {m:'Feb',org:12600,paid:8100},
+    {m:'Mar',org:14200,paid:10610},
+  ];
+  const max = 30000;
+  const container = document.getElementById('rev-chart');
+  if(!container) return;
+  container.innerHTML='';
+  data.forEach(d=>{
+    const col = document.createElement('div');
+    col.className='chart-col';
+    const bw = document.createElement('div');
+    bw.className='chart-bar-wrap';
+    bw.style.cssText='display:flex;flex-direction:column-reverse;align-items:center;gap:3px;flex:1;height:calc(100% - 20px)';
+    const pb = document.createElement('div');
+    pb.className='chart-bar paid';
+    pb.style.height=Math.round((d.paid/max)*180)+'px';
+    pb.style.width='100%';
+    const ob = document.createElement('div');
+    ob.className='chart-bar organic';
+    ob.style.height=Math.round((d.org/max)*180)+'px';
+    ob.style.width='100%';
+    bw.appendChild(ob);
+    bw.appendChild(pb);
+    const lbl = document.createElement('div');
+    lbl.className='chart-label';
+    lbl.textContent=d.m;
+    col.appendChild(bw);
+    col.appendChild(lbl);
+    container.appendChild(col);
+  });
+}
+
+// Scroll reveal
+function initReveal() {
+  const obs = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  }),{threshold:.05});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+// Number counter animation
+function animateCount(el, target, prefix='', suffix='', decimals=0) {
+  const dur = 1400;
+  const start = performance.now();
+  function update(now) {
+    const p = Math.min((now-start)/dur,1);
+    const ease = 1-Math.pow(1-p,3);
+    const val = target*ease;
+    el.textContent = prefix+(decimals?val.toFixed(decimals):Math.round(val).toLocaleString())+suffix;
+    if(p<1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+function initDashboard() {
+  buildSparkline('sp1',[8,9,14,11,13,15,12,14,16,18,15,19,22,18,24],);
+  buildSparkline('sp2',[3,3.2,3.8,3.5,3.6,3.9,3.7,3.8,4,4.1,3.9,4.2,4.3,4.1,4.4]);
+  buildSparkline('sp3',[7,8,9,10,9,11,10,11,12,11,13,12,14,13,15]);
+  buildSparkline('sp4',[4.8,4.6,4.5,4.7,4.4,4.5,4.3,4.4,4.3,4.2,4.4,4.3,4.1,4.2,4.2]);
+  buildRevenueChart();
+  setTimeout(()=>initReveal(),100);
+
+  // Animate KPI numbers
+  setTimeout(()=>{
+    const kpiCards = document.querySelectorAll('.kpi-value');
+    if(kpiCards[0]) animateCount(kpiCards[0], 24810, '$', '');
+    if(kpiCards[1]) animateCount(kpiCards[1], 3840, '$', '');
+    if(kpiCards[2]) animateCount(kpiCards[2], 12490, '', '');
+    if(kpiCards[3]) animateCount(kpiCards[3], 4.2, '', '%', 1);
+  }, 300);
+
+  // Animate channel bars with delay
+  setTimeout(()=>{
+    document.querySelectorAll('.channel-bar-fill').forEach(b=>{
+      const w = b.style.width;
+      b.style.width='0%';
+      setTimeout(()=>b.style.cssText+=';transition:width 1s cubic-bezier(.4,0,.2,1)',50);
+      setTimeout(()=>b.style.width=w,100);
+    });
+    document.querySelectorAll('.goal-fill').forEach(b=>{
+      const w = b.style.width;
+      b.style.width='0%';
+      setTimeout(()=>b.style.cssText+=';transition:width 1.2s cubic-bezier(.4,0,.2,1)',50);
+      setTimeout(()=>b.style.width=w,150);
+    });
+    document.querySelectorAll('.page-bar-fill').forEach(b=>{
+      const w = b.style.width;
+      b.style.width='0%';
+      setTimeout(()=>b.style.cssText+=';transition:width 1s cubic-bezier(.4,0,.2,1)',50);
+      setTimeout(()=>b.style.width=w,200);
+    });
+  }, 400);
+
+  // Sidebar active nav
+  document.querySelectorAll('.sb-item').forEach(item=>{
+    item.addEventListener('click',function(){
+      document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Refresh button
+  document.querySelector('.refresh-btn').addEventListener('click',function(){
+    this.textContent='🔄 Refreshing...';
+    setTimeout(()=>this.textContent='🔄 Refresh Data',1500);
+  });
+}
+</script>
+</body>
+</html>

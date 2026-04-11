@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy & Terms — SparkFlow Marketing</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Cabinet+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --lime:#C8FF00; --orange:#FF4D00; --black:#080808; --white:#F4F1EB; --gray:#141414; --midgray:#1C1C1C; --muted:#666; --border:rgba(255,255,255,0.06); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Cabinet Grotesk',sans-serif; background:var(--black); color:var(--white); cursor:none; }
+
+  #cur { width:10px; height:10px; background:var(--lime); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform .15s,background .2s; }
+  #ring { width:32px; height:32px; border:1.5px solid rgba(200,255,0,.45); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .22s ease; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:200; padding:20px 5%; display:flex; align-items:center; justify-content:space-between; background:rgba(8,8,8,.92); backdrop-filter:blur(20px); border-bottom:1px solid rgba(200,255,0,.07); }
+  .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.4rem; letter-spacing:-.04em; text-decoration:none; color:var(--white); }
+  .logo span { color:var(--lime); }
+  .nav-cta { background:var(--lime); color:var(--black); padding:10px 22px; border-radius:2px; font-weight:700; font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; transition:background .2s; }
+  .nav-cta:hover { background:var(--orange); color:#fff; }
+
+  /* PAGE LAYOUT */
+  .page-wrap { max-width:820px; margin:0 auto; padding:130px 5% 80px; }
+
+  .page-header { margin-bottom:50px; padding-bottom:32px; border-bottom:1px solid var(--border); }
+  .page-tag { font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--lime); margin-bottom:1rem; }
+  .page-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2rem,4vw,3rem); letter-spacing:-.04em; margin-bottom:.8rem; }
+  .page-meta { font-size:.78rem; color:var(--muted); }
+
+  /* TAB SWITCHER */
+  .tabs { display:flex; gap:0; background:var(--gray); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:40px; }
+  .tab { flex:1; padding:14px; text-align:center; font-family:'Syne',sans-serif; font-weight:700; font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; cursor:pointer; color:var(--muted); transition:all .2s; border:none; background:none; }
+  .tab.active { background:var(--midgray); color:var(--lime); }
+  .tab:hover:not(.active) { color:var(--white); }
+
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+
+  /* LEGAL CONTENT */
+  .legal h2 { font-family:'Syne',sans-serif; font-weight:700; font-size:1.15rem; color:var(--white); margin:2.5rem 0 .8rem; padding-bottom:.5rem; border-bottom:1px solid var(--border); }
+  .legal h2:first-child { margin-top:0; }
+  .legal p { font-size:.9rem; color:#aaa; line-height:1.85; margin-bottom:1rem; }
+  .legal ul, .legal ol { margin:.5rem 0 1rem 1.5rem; }
+  .legal li { font-size:.9rem; color:#aaa; line-height:1.75; margin-bottom:.5rem; }
+  .legal li::marker { color:var(--lime); }
+  .legal strong { color:var(--white); font-weight:700; }
+  .legal a { color:var(--lime); text-decoration:none; }
+  .legal a:hover { text-decoration:underline; }
+
+  .info-strip { background:var(--midgray); border:1px solid var(--border); border-radius:12px; padding:20px 24px; margin-bottom:2rem; font-size:.85rem; color:#aaa; line-height:1.7; }
+  .info-strip strong { color:var(--white); }
+
+  /* FOOTER */
+  footer { background:var(--gray); padding:40px 5% 28px; border-top:1px solid var(--border); }
+  .foot-bottom { display:flex; justify-content:space-between; align-items:center; }
+  .foot-logo { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:800; text-decoration:none; color:var(--white); }
+  .foot-logo span { color:var(--lime); }
+  .foot-links { display:flex; gap:1.5rem; }
+  .foot-links a { font-size:.78rem; color:var(--muted); text-decoration:none; transition:color .2s; }
+  .foot-links a:hover { color:var(--lime); }
+  .foot-copy { font-size:.72rem; color:var(--muted); margin-top:16px; }
+
+  @media(max-width:600px) {
+    .foot-bottom { flex-direction:column; gap:1rem; text-align:center; }
+  }
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="ring"></div>
+
+<nav>
+  <a href="sparkflow.html" class="logo">Spark<span>Flow</span></a>
+  <a href="contact.html" class="nav-cta">Get Started →</a>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-tag">Legal</div>
+    <h1 class="page-title">Privacy Policy & Terms of Service</h1>
+    <p class="page-meta">Last updated: March 2025 · SparkFlow Marketing</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('privacy',this)">Privacy Policy</button>
+    <button class="tab" onclick="switchTab('terms',this)">Terms of Service</button>
+  </div>
+
+  <!-- PRIVACY POLICY -->
+  <div class="tab-content active" id="privacy">
+    <div class="info-strip">
+      <strong>The short version:</strong> We collect only what we need, we never sell your data, and we're straightforward about how we use it. The full details are below.
+    </div>
+    <div class="legal">
+
+      <h2>1. Who We Are</h2>
+      <p>SparkFlow Marketing is a digital marketing agency operated by Fahad Malik and Yasir Ahmed. When we refer to "SparkFlow," "we," "us," or "our" in this policy, we mean SparkFlow Marketing. Our website is sparkflow.co and you can contact us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="177f727b7b7857646776657c717b7860397478">[email&#160;protected]</a>.</p>
+
+      <h2>2. What Information We Collect</h2>
+      <p>We collect information in the following ways:</p>
+      <ul>
+        <li><strong>Information you give us directly</strong> — when you fill in our contact form, request an AI audit, or get in touch by email. This includes your name, email address, business name, website URL, and any details you share about your business or goals.</li>
+        <li><strong>Information collected automatically</strong> — when you visit our website, we may collect standard log data including your IP address, browser type, pages visited, and time on site. We use this to understand how people use our site and improve it.</li>
+        <li><strong>Information from client engagements</strong> — if you become a client, we will access data from your marketing platforms (ad accounts, analytics, email platforms) as necessary to deliver our services. This access is granted by you and used only for your benefit.</li>
+      </ul>
+
+      <h2>3. How We Use Your Information</h2>
+      <p>We use the information we collect to:</p>
+      <ul>
+        <li>Respond to your enquiries and provide the services you've requested</li>
+        <li>Run our AI audit tool and generate your personalised marketing report</li>
+        <li>Communicate with you about your project or our services</li>
+        <li>Improve our website, tools, and services based on usage patterns</li>
+        <li>Send you relevant content or updates if you've opted in to receive them</li>
+      </ul>
+      <p>We do not use your information for any purpose beyond what is described here without asking you first.</p>
+
+      <h2>4. Who We Share Your Data With</h2>
+      <p>We do not sell your personal data. We do not share it with third parties for their own marketing purposes. We may share data with:</p>
+      <ul>
+        <li><strong>Service providers</strong> who help us operate our business — for example, our email platform, hosting provider, and AI analysis tools. These providers are contractually required to handle your data securely and only for the purposes we specify.</li>
+        <li><strong>Legal authorities</strong> if we are required to do so by law.</li>
+      </ul>
+
+      <h2>5. The AI Audit Tool</h2>
+      <p>When you use our AI audit tool, you provide your website URL and some basic information about your business. Our system visits your website to collect publicly available content, then sends this to an AI model to generate your report. We store your report and contact details so we can follow up and improve our service. We do not share your individual report data with other businesses.</p>
+
+      <h2>6. Cookies</h2>
+      <p>Our website uses minimal cookies. We use standard analytics cookies to understand how visitors use our site. We do not use advertising or tracking cookies that follow you across other websites. You can disable cookies in your browser settings, though this may affect some functionality.</p>
+
+      <h2>7. Data Retention</h2>
+      <p>We retain your data for as long as necessary to provide our services or as required by law. If you ask us to delete your data, we will do so unless we are legally required to keep it. Contact us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e38b868f8f8ca39093829188858f8c94cd808c">[email&#160;protected]</a> to request deletion.</p>
+
+      <h2>8. Your Rights</h2>
+      <p>Depending on where you are located, you may have the right to access, correct, or delete the personal data we hold about you. You may also have the right to object to certain processing or request a copy of your data. To exercise any of these rights, contact us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="96fef3fafaf9d6e5e6f7e4fdf0faf9e1b8f5f9">[email&#160;protected]</a> and we will respond within 30 days.</p>
+
+      <h2>9. Security</h2>
+      <p>We take reasonable steps to protect the information we hold about you. However, no method of transmission over the internet is completely secure. We encourage you to use caution when sharing sensitive information online.</p>
+
+      <h2>10. Changes to This Policy</h2>
+      <p>We may update this privacy policy from time to time. When we do, we'll update the date at the top of this page. If there are significant changes, we'll let active clients know by email.</p>
+
+      <h2>11. Contact Us</h2>
+      <p>If you have any questions about this privacy policy or how we handle your data, contact us at <a href="/cdn-cgi/l/email-protection#a2cac7cececde2d1d2c3d0c9c4cecdd58cc1cd"><span class="__cf_email__" data-cfemail="234b464f4f4c635053425148454f4c540d404c">[email&#160;protected]</span></a>. We're real people and we'll give you a real answer.</p>
+    </div>
+  </div>
+
+  <!-- TERMS OF SERVICE -->
+  <div class="tab-content" id="terms">
+    <div class="info-strip">
+      <strong>The short version:</strong> Use our website and services honestly. We do our best work for every client. We're not liable for things outside our control. Be reasonable with each other.
+    </div>
+    <div class="legal">
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By accessing or using the SparkFlow Marketing website (sparkflow.co) or any of our services, you agree to be bound by these Terms of Service. If you do not agree, please do not use our website or services.</p>
+
+      <h2>2. Our Services</h2>
+      <p>SparkFlow Marketing provides digital marketing services including brand strategy, paid advertising management, SEO and content marketing, social media management, email marketing, and analytics. We also provide a free AI-powered marketing audit tool. The specific scope and terms of any engagement are set out in the proposal or agreement signed between SparkFlow and the client.</p>
+
+      <h2>3. The Free AI Audit Tool</h2>
+      <p>Our AI audit tool is provided free of charge as a goodwill service to help businesses understand their marketing position. The output is generated by an AI model and is intended as a starting point for discussion, not a definitive or exhaustive marketing assessment. We make no guarantees about the completeness or accuracy of AI-generated analysis. By using the tool, you confirm that you own or have the right to request an analysis of the website URL you provide.</p>
+
+      <h2>4. Client Engagements</h2>
+      <p>All paid client engagements are governed by a separate agreement or proposal accepted in writing between SparkFlow and the client. These terms apply to general use of our website and tools. In the event of a conflict between these terms and a specific client agreement, the client agreement takes precedence.</p>
+
+      <h2>5. No Guarantee of Results</h2>
+      <p>Marketing results depend on many factors — market conditions, competition, product quality, budget, and timing — that are outside our control. We commit to doing excellent, honest work for every client. We do not guarantee specific outcomes such as revenue targets, traffic numbers, or ranking positions, unless explicitly stated in a signed agreement.</p>
+
+      <h2>6. Intellectual Property</h2>
+      <p>All content on the SparkFlow website — including text, graphics, logos, and design — is owned by SparkFlow Marketing unless stated otherwise. You may not reproduce, distribute, or use our content without our written permission. Work created by SparkFlow for a client becomes the client's property upon full payment, as set out in the client agreement.</p>
+
+      <h2>7. Acceptable Use</h2>
+      <p>You agree not to use our website or services to:</p>
+      <ul>
+        <li>Violate any applicable laws or regulations</li>
+        <li>Transmit spam, malware, or malicious content</li>
+        <li>Attempt to gain unauthorised access to our systems</li>
+        <li>Use our AI audit tool to analyse websites you do not own or have no right to assess</li>
+        <li>Misrepresent your identity or affiliation</li>
+      </ul>
+
+      <h2>8. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by law, SparkFlow Marketing and its founders are not liable for any indirect, incidental, or consequential damages arising from your use of our website or services. Our total liability for any claim arising from our services is limited to the amount paid by you to SparkFlow in the three months preceding the claim.</p>
+
+      <h2>9. Third-Party Platforms</h2>
+      <p>Our services often involve third-party platforms such as Meta, Google, Klaviyo, and others. We are not responsible for changes to these platforms, their policies, or any service interruptions they experience. We will always work in your best interest within the constraints of these platforms.</p>
+
+      <h2>10. Termination</h2>
+      <p>We reserve the right to refuse service or terminate access to our website or tools for anyone who violates these terms. Client agreements have their own termination provisions as stated in the relevant agreement.</p>
+
+      <h2>11. Governing Law</h2>
+      <p>These terms are governed by applicable law. Any disputes will be handled through good-faith discussion first. We're a small team and we'd always rather resolve things directly than through legal channels.</p>
+
+      <h2>12. Changes to These Terms</h2>
+      <p>We may update these terms from time to time. Continued use of our website after changes are posted constitutes acceptance of the updated terms. We'll always keep the "last updated" date current at the top of this page.</p>
+
+      <h2>13. Contact</h2>
+      <p>Questions about these terms? Email us at <a href="/cdn-cgi/l/email-protection#5038353c3c3f10232031223b363c3f277e333f"><span class="__cf_email__" data-cfemail="472f222b2b2807343726352c212b2830692428">[email&#160;protected]</span></a>. We'll respond within 48 hours.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-bottom">
+    <div>
+      <a href="sparkflow.html" class="foot-logo">Spark<span>Flow</span></a>
+      <div class="foot-copy">© 2025 SparkFlow Marketing. All rights reserved.</div>
+    </div>
+    <div class="foot-links">
+      <a href="sparkflow.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy & Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+  (function loop(){rx+=(mx-rx)*.12;ry+=(m
