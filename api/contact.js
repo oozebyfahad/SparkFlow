@@ -1,16 +1,6 @@
 const { sendContactNotification, sendContactConfirmation } = require('./_lib/email');
 
-const ALLOWED_SERVICES = [
-  'Paid Media',
-  'SEO',
-  'Social Media',
-  'Email Marketing',
-  'Brand Strategy',
-  'Content',
-  'AI Automation',
-  'Web Design',
-];
-
+const ALLOWED_SERVICES = ['Web & Mobile Apps', 'Cloud & Security', 'AI Services', 'Not Sure'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 module.exports = async (req, res) => {
@@ -19,10 +9,10 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { firstName, lastName, email, company, website, services = [], message } = req.body || {};
+  const { name, email, company, serviceInterest, message } = req.body || {};
 
-  if (!firstName?.trim() || !lastName?.trim()) {
-    return res.status(400).json({ error: 'First and last name are required' });
+  if (!name?.trim()) {
+    return res.status(400).json({ error: 'Name is required' });
   }
   if (!email || !EMAIL_RE.test(email)) {
     return res.status(400).json({ error: 'Valid email is required' });
@@ -30,13 +20,13 @@ module.exports = async (req, res) => {
   if (!message?.trim() || message.trim().length < 10 || message.trim().length > 5000) {
     return res.status(400).json({ error: 'Message must be between 10 and 5000 characters' });
   }
-  if (!Array.isArray(services) || !services.every((s) => ALLOWED_SERVICES.includes(s))) {
+  if (serviceInterest && !ALLOWED_SERVICES.includes(serviceInterest)) {
     return res.status(400).json({ error: 'Invalid service selection' });
   }
 
   const results = await Promise.allSettled([
-    sendContactNotification({ firstName, lastName, email, company, website, services, message }),
-    sendContactConfirmation({ firstName, email }),
+    sendContactNotification({ name, email, company, serviceInterest, message }),
+    sendContactConfirmation({ name, email }),
   ]);
 
   results.forEach((result, i) => {
@@ -45,5 +35,5 @@ module.exports = async (req, res) => {
     }
   });
 
-  res.status(201).json({ message: 'Message received. We\'ll be in touch within 1 business day.' });
+  res.status(201).json({ message: "Message sent — we'll be in touch within 24 hours." });
 };

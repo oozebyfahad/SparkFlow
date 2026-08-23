@@ -3,368 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us — SparkFlow Marketing</title>
+<title>Contact — SparkFlow</title>
+<meta name="description" content="Tell us what you're building. Get a free consultation on web and mobile development, cloud and security engineering, or AI automation.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Cabinet+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --lime:#C8FF00; --orange:#FF4D00; --pink:#FF2D6B;
-    --black:#080808; --white:#F4F1EB; --gray:#141414;
-    --midgray:#1C1C1C; --muted:#666; --border:rgba(255,255,255,0.06);
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { font-family:'Cabinet Grotesk',sans-serif; background:var(--black); color:var(--white); overflow-x:hidden; cursor:none; }
-
-  #cur { width:10px; height:10px; background:var(--lime); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform .15s,background .2s; }
-  #ring { width:32px; height:32px; border:1.5px solid rgba(200,255,0,.45); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .22s ease; }
-
-  nav { position:fixed; top:0; left:0; right:0; z-index:200; padding:20px 5%; display:flex; align-items:center; justify-content:space-between; background:rgba(8,8,8,.92); backdrop-filter:blur(20px); border-bottom:1px solid rgba(200,255,0,.07); }
-  .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.4rem; letter-spacing:-.04em; text-decoration:none; color:var(--white); }
-  .logo span { color:var(--lime); }
-  .nav-links { display:flex; gap:2.2rem; list-style:none; }
-  .nav-links a { text-decoration:none; color:var(--muted); font-size:.84rem; font-weight:500; letter-spacing:.04em; text-transform:uppercase; transition:color .2s; }
-  .nav-links a:hover, .nav-links a.active { color:var(--lime); }
-  .nav-right { display:flex; align-items:center; gap:10px; }
-  .client-btn { display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); color:var(--white); padding:9px 18px; border-radius:2px; font-weight:600; font-size:.82rem; text-decoration:none; letter-spacing:.04em; text-transform:uppercase; transition:all .2s; }
-  .client-btn:hover { background:rgba(200,255,0,.1); border-color:rgba(200,255,0,.35); color:var(--lime); }
-  .client-dot { width:6px; height:6px; background:var(--lime); border-radius:50%; animation:pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
-  .nav-cta { background:var(--lime); color:var(--black); padding:10px 22px; border-radius:2px; font-weight:700; font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; transition:background .2s,transform .2s; }
-  .nav-cta:hover { background:var(--orange); color:#fff; transform:translateY(-2px); }
-
-  /* HERO */
-  .hero { padding:140px 5% 80px; position:relative; overflow:hidden; }
-  .hero-glow { position:absolute; inset:0; background:radial-gradient(ellipse 55% 60% at 80% 40%,rgba(200,255,0,.05) 0%,transparent 65%),radial-gradient(ellipse 40% 50% at 5% 85%,rgba(255,77,0,.05) 0%,transparent 60%); pointer-events:none; }
-  .hero-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(200,255,0,.05) 1px,transparent 1px); background-size:44px 44px; pointer-events:none; }
-
-  .kicker { display:inline-flex; align-items:center; gap:10px; margin-bottom:2rem; position:relative; z-index:1; }
-  .kicker-line { width:36px; height:1px; background:var(--lime); }
-  .kicker-text { font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--lime); }
-
-  .hero-h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(3.5rem,8vw,8rem); line-height:.88; letter-spacing:-.05em; margin-bottom:2.5rem; position:relative; z-index:1; }
-  .hero-h1 .ghost { -webkit-text-stroke:1.5px rgba(244,241,235,.2); color:transparent; display:block; }
-  .hero-h1 .lime { color:var(--lime); display:block; }
-
-  /* MAIN GRID */
-  .contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:5rem; padding:0 5% 100px; align-items:start; }
-
-  /* LEFT — INFO */
-  .contact-info { position:sticky; top:100px; }
-  .info-tagline { font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:2.5rem; }
-  .info-tagline strong { color:var(--white); }
-
-  .info-cards { display:flex; flex-direction:column; gap:1rem; margin-bottom:2.5rem; }
-  .info-card { display:flex; align-items:flex-start; gap:14px; background:var(--midgray); border:1px solid var(--border); border-radius:12px; padding:20px; transition:border-color .2s,transform .2s; }
-  .info-card:hover { border-color:rgba(200,255,0,.2); transform:translateX(4px); }
-  .info-icon { width:42px; height:42px; border-radius:10px; background:rgba(200,255,0,.08); border:1px solid rgba(200,255,0,.12); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
-  .info-label { font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
-  .info-value { font-size:.88rem; font-weight:600; color:var(--white); }
-  .info-sub { font-size:.72rem; color:var(--muted); margin-top:2px; }
-
-  .response-badge { display:flex; align-items:center; gap:10px; background:rgba(200,255,0,.07); border:1px solid rgba(200,255,0,.15); border-radius:10px; padding:14px 18px; }
-  .rb-dot { width:8px; height:8px; background:var(--lime); border-radius:50%; animation:pulse 2s infinite; flex-shrink:0; }
-  .rb-text { font-size:.8rem; color:var(--white); line-height:1.5; }
-  .rb-text strong { color:var(--lime); }
-
-  .founders-row { display:flex; gap:12px; margin-top:2rem; }
-  .founder-chip { display:flex; align-items:center; gap:10px; background:var(--midgray); border:1px solid var(--border); border-radius:100px; padding:8px 16px; }
-  .founder-av { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; color:var(--black); flex-shrink:0; }
-  .founder-av-1 { background:linear-gradient(135deg,var(--lime),var(--orange)); }
-  .founder-av-2 { background:linear-gradient(135deg,var(--orange),var(--pink)); }
-  .founder-name { font-size:.78rem; font-weight:600; }
-  .founder-role { font-size:.65rem; color:var(--muted); }
-
-  /* RIGHT — FORM */
-  .form-card { background:var(--gray); border:1px solid var(--border); border-radius:20px; padding:40px 36px; }
-  .form-title { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; margin-bottom:4px; }
-  .form-sub { font-size:.82rem; color:var(--muted); margin-bottom:28px; }
-
-  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .field { margin-bottom:18px; }
-  .field label { display:block; font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
-  .field input, .field select, .field textarea {
-    width:100%; background:rgba(255,255,255,.04); border:1px solid var(--border);
-    border-radius:8px; padding:13px 16px; font-family:'Cabinet Grotesk',sans-serif;
-    font-size:.9rem; color:var(--white); outline:none; transition:border-color .2s,box-shadow .2s;
-    appearance:none; -webkit-appearance:none;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus { border-color:rgba(200,255,0,.4); box-shadow:0 0 0 3px rgba(200,255,0,.06); }
-  .field input::placeholder, .field textarea::placeholder { color:var(--muted); }
-  .field textarea { resize:vertical; min-height:130px; }
-
-  .service-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
-  .chip { background:rgba(255,255,255,.04); border:1px solid var(--border); padding:7px 14px; border-radius:100px; font-size:.75rem; color:var(--muted); cursor:pointer; transition:all .2s; user-select:none; }
-  .chip:hover { border-color:rgba(200,255,0,.2); color:var(--white); }
-  .chip.selected { background:rgba(200,255,0,.1); border-color:rgba(200,255,0,.3); color:var(--lime); }
-
-  .submit-btn { width:100%; padding:15px; background:var(--orange); color:#fff; border:none; border-radius:8px; font-family:'Syne',sans-serif; font-weight:800; font-size:.9rem; letter-spacing:.04em; text-transform:uppercase; cursor:pointer; margin-top:8px; transition:background .2s,transform .2s,box-shadow .2s; }
-  .submit-btn:hover { background:var(--lime); color:var(--black); transform:translateY(-2px); box-shadow:0 10px 28px rgba(200,255,0,.2); }
-  .submit-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
-  .form-note { text-align:center; font-size:.7rem; color:var(--muted); margin-top:12px; }
-
-  /* SUCCESS STATE */
-  .success-state { display:none; text-align:center; padding:40px 20px; }
-  .success-state.show { display:block; }
-  .success-icon { font-size:3rem; margin-bottom:16px; }
-  .success-title { font-family:'Syne',sans-serif; font-weight:800; font-size:1.4rem; color:var(--lime); margin-bottom:8px; }
-  .success-desc { font-size:.88rem; color:var(--muted); line-height:1.7; }
-
-  /* FAQ STRIP */
-  .faq-strip { padding:60px 5% 80px; background:var(--midgray); }
-  .faq-strip h2 { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1.6rem,3vw,2.5rem); letter-spacing:-.04em; margin-bottom:2.5rem; text-align:center; }
-  .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:900px; margin:0 auto; }
-  .faq-item { background:var(--gray); border:1px solid var(--border); border-radius:12px; padding:22px 24px; cursor:pointer; transition:border-color .2s; }
-  .faq-item:hover { border-color:rgba(200,255,0,.2); }
-  .faq-q { display:flex; align-items:center; justify-content:space-between; gap:12px; font-family:'Syne',sans-serif; font-weight:700; font-size:.9rem; margin-bottom:0; transition:color .2s; }
-  .faq-icon { font-size:1rem; color:var(--muted); transition:transform .3s,color .3s; flex-shrink:0; }
-  .faq-item.open .faq-q { color:var(--lime); }
-  .faq-item.open .faq-icon { transform:rotate(45deg); color:var(--lime); }
-  .faq-a { max-height:0; overflow:hidden; font-size:.82rem; color:var(--muted); line-height:1.75; transition:max-height .35s ease,padding .3s; }
-  .faq-item.open .faq-a { max-height:160px; padding-top:12px; }
-
-  /* FOOTER */
-  footer { background:var(--gray); padding:50px 5% 28px; border-top:1px solid var(--border); }
-  .foot-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:36px; }
-  .foot-logo { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; text-decoration:none; color:var(--white); }
-  .foot-logo span { color:var(--lime); }
-  .foot-tagline { font-size:.8rem; color:var(--muted); margin-top:5px; }
-  .foot-cols { display:flex; gap:4rem; }
-  .fc h4 { font-family:'Syne',sans-serif; font-weight:700; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
-  .fc ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
-  .fc ul a { text-decoration:none; color:var(--white); font-size:.83rem; transition:color .2s; }
-  .fc ul a:hover { color:var(--lime); }
-  .foot-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:22px; border-top:1px solid var(--border); }
-  .foot-copy { font-size:.72rem; color:var(--muted); }
-  .soc-row { display:flex; gap:10px; }
-  .soc { width:32px; height:32px; border-radius:6px; border:1px solid rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:.78rem; color:var(--muted); transition:border-color .2s,color .2s; }
-  .soc:hover { border-color:var(--lime); color:var(--lime); }
-
-  .reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease,transform .6s ease; }
-  .reveal.visible { opacity:1; transform:translateY(0); }
-
-  @media(max-width:900px) {
-    nav .nav-links { display:none; }
-    .contact-grid { grid-template-columns:1fr; gap:3rem; }
-    .contact-info { position:static; }
-    .form-row { grid-template-columns:1fr; }
-    .faq-grid { grid-template-columns:1fr; }
-    .foot-top { flex-direction:column; gap:2rem; }
-    .foot-cols { flex-wrap:wrap; gap:2rem; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Cabinet+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-<div id="cur"></div>
-<div id="ring"></div>
 
-<nav>
-  <a href="sparkflow.html" class="logo">Spark<span>Flow</span></a>
-  <ul class="nav-links">
-    <li><a href="sparkflow.html#about">About</a></li>
-    <li><a href="sparkflow.html#who">Who We Help</a></li>
-    <li><a href="sparkflow.html#ai-power">AI Engine</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="pricing.html">Pricing</a></li>
-    <li><a href="blog.html">Blog</a></li>
-    <li><a href="work.html">Our Work</a></li>
-    <li><a href="contact.html" class="active">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="contact.html" class="nav-cta">Get Started →</a>
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="logo-dot"></span>Spark<span>Flow</span></a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html">Home</a></li>
+      <li class="nav-item">
+        <button class="nav-link-btn" aria-haspopup="true" aria-expanded="false">Web And Mobile Apps
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="web-mobile-apps.html">Overview</a>
+          <a href="web-mobile-apps.html#services">Services</a>
+          <a href="web-mobile-apps.html#process">Our Process</a>
+          <a href="web-mobile-apps.html#case-studies">Case Studies</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link-btn" aria-haspopup="true" aria-expanded="false">Cloud &amp; Security
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="cloud-security.html">Overview</a>
+          <a href="cloud-security.html#siem-deployment">SIEM Design &amp; Deployment</a>
+          <a href="cloud-security.html#detection-engineering">Detection Engineering</a>
+          <a href="cloud-security.html#penetration-testing">Penetration Testing</a>
+          <a href="cloud-security.html#dfir">Digital Forensics &amp; IR</a>
+          <a href="cloud-security.html#case-studies">Case Studies</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link-btn" aria-haspopup="true" aria-expanded="false">AI Services
+          <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dropdown">
+          <a href="ai-services.html">Overview</a>
+          <a href="ai-services.html#security-ai">AI for Security Operations</a>
+          <a href="ai-services.html#business-ai">AI for Business Operations</a>
+          <a href="ai-services.html#case-studies">Case Studies</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-outline btn-sm">Get a Free Consultation</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-dots"></div>
-  <div class="kicker"><div class="kicker-line"></div><span class="kicker-text">Get In Touch</span></div>
-  <h1 class="hero-h1">
-    Let's Talk<br>
-    <span class="ghost">About Your</span>
-    <span class="lime">Growth.</span>
-  </h1>
-</section>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="web-mobile-apps.html">Web And Mobile Apps</a>
+  <a href="cloud-security.html">Cloud &amp; Security</a>
+  <a href="ai-services.html">AI Services</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-primary">Get a Free Consultation</a>
+</div>
 
-<!-- MAIN CONTACT GRID -->
-<div class="contact-grid">
+<main>
 
-  <!-- LEFT -->
-  <div class="contact-info reveal">
-    <p class="info-tagline">We're a small team — when you contact SparkFlow, you're talking directly to <strong>Fahad or Yasir</strong>. No account managers, no gatekeepers. Just a straight conversation about your business.</p>
-
-    <div class="info-cards">
-      <div class="info-card">
-        <div class="info-icon">📧</div>
-        <div>
-          <div class="info-label">Email</div>
-          <div class="info-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fa929f969695ba898a9b88919c96958dd49995">[email&#160;protected]</a></div>
-          <div class="info-sub">We reply within 24 hours, usually faster</div>
-        </div>
-      </div>
-      <div class="info-card">
-        <div class="info-icon">🤖</div>
-        <div>
-          <div class="info-label">Free AI Audit</div>
-          <div class="info-value">Get your free marketing report</div>
-          <div class="info-sub">Takes 2 minutes · No credit card · Instant insights</div>
-        </div>
-      </div>
-      <div class="info-card">
-        <div class="info-icon">📍</div>
-        <div>
-          <div class="info-label">Location</div>
-          <div class="info-value">Remote-first</div>
-          <div class="info-sub">We work with clients everywhere</div>
-        </div>
-      </div>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Contact</div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem);">Tell us what you're building.</h1>
+      <p class="lead">Web app, security assessment, or an AI workflow you can't quite picture yet — send us the details and we'll tell you what it needs. We reply within 24 hours.</p>
     </div>
+  </section>
 
-    <div class="response-badge">
-      <div class="rb-dot"></div>
-      <div class="rb-text"><strong>Typical response time: under 24 hours.</strong> Send us a message and we'll get back to you with honest thoughts on your situation — no sales pitch, no pressure.</div>
-    </div>
+  <section class="section">
+    <div class="container contact-grid">
 
-    <div class="founders-row">
-      <div class="founder-chip">
-        <div class="founder-av founder-av-1">FM</div>
-        <div><div class="founder-name">Fahad Malik</div><div class="founder-role">Strategy Lead</div></div>
-      </div>
-      <div class="founder-chip">
-        <div class="founder-av founder-av-2">YA</div>
-        <div><div class="founder-name">Yasir Ahmed</div><div class="founder-role">AI & Tech Lead</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- RIGHT — FORM -->
-  <div class="reveal" style="transition-delay:.1s">
-    <div class="form-card">
-      <div id="form-content">
-        <div class="form-title">Send Us a Message</div>
-        <div class="form-sub">Tell us about your business and what you're trying to achieve. We'll come back with honest thoughts.</div>
-
-        <div class="form-row">
-          <div class="field"><label>First Name *</label><input type="text" id="fname" placeholder="Fahad" required></div>
-          <div class="field"><label>Last Name *</label><input type="text" id="lname" placeholder="Malik" required></div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
         </div>
-        <div class="field"><label>Email Address *</label><input type="email" id="email" placeholder="you@company.com" required></div>
-        <div class="field"><label>Business / Company Name</label><input type="text" id="company" placeholder="Your Business Name"></div>
-        <div class="field"><label>Website URL</label><input type="text" id="website" placeholder="yourwebsite.com"></div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="company">Company <span style="color:var(--text-dim); font-weight:400;">(optional)</span></label>
+          <input type="text" id="company" name="company">
+        </div>
+        <div class="form-group">
+          <label for="serviceInterest">Service Interest</label>
+          <select id="serviceInterest" name="serviceInterest" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="Web & Mobile Apps">Web &amp; Mobile Apps</option>
+            <option value="Cloud & Security">Cloud &amp; Security</option>
+            <option value="AI Services">AI Services</option>
+            <option value="Not Sure">Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required minlength="10" maxlength="5000"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
 
-        <div class="field">
-          <label>What are you interested in?</label>
-          <div class="service-chips">
-            <div class="chip" onclick="toggleChip(this)">Brand Strategy</div>
-            <div class="chip" onclick="toggleChip(this)">Paid Ads</div>
-            <div class="chip" onclick="toggleChip(this)">SEO & Content</div>
-            <div class="chip" onclick="toggleChip(this)">Social Media</div>
-            <div class="chip" onclick="toggleChip(this)">Email Marketing</div>
-            <div class="chip" onclick="toggleChip(this)">CRO & Analytics</div>
-            <div class="chip" onclick="toggleChip(this)">AI Audit</div>
-            <div class="chip" onclick="toggleChip(this)">Full Package</div>
+      <div>
+        <div class="contact-info-card">
+          <div class="contact-info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+            <div><strong>Email</strong><br><a href="mailto:fahad@sparkflow.agency">fahad@sparkflow.agency</a></div>
+          </div>
+          <div class="contact-info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div><strong>Phone / WhatsApp</strong><br><span class="needs-input">NEEDS CLIENT INPUT</span></div>
+          </div>
+          <div class="contact-info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><strong>Location</strong><br><span class="needs-input">NEEDS CLIENT INPUT</span></div>
           </div>
         </div>
 
-        <div class="field">
-          <label>Tell us about your goals</label>
-          <textarea id="message" placeholder="What are you trying to achieve? What's your biggest marketing challenge right now? The more specific you are, the more useful our response will be."></textarea>
-        </div>
-
-        <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">Send Message →</button>
-        <div class="form-note">We read every message personally and reply within 24 hours.</div>
-      </div>
-
-      <div class="success-state" id="success-state">
-        <div class="success-icon">✅</div>
-        <div class="success-title">Message Received!</div>
-        <div class="success-desc">Thanks for reaching out. Fahad or Yasir will reply within 24 hours with honest, useful thoughts on your situation. No templates, no automated responses — just a real reply from a real person.</div>
-        <div style="margin-top:24px;">
-          <a href="sparkflow.html" style="display:inline-block; background:var(--lime); color:var(--black); padding:12px 28px; border-radius:6px; font-family:'Syne',sans-serif; font-weight:700; font-size:.85rem; text-decoration:none; letter-spacing:.04em; text-transform:uppercase; margin-right:10px;">Back to Home</a>
-          <a href="blog.html" style="display:inline-block; border:1px solid var(--border); color:var(--white); padding:12px 28px; border-radius:6px; font-family:'Syne',sans-serif; font-weight:600; font-size:.85rem; text-decoration:none; letter-spacing:.04em; text-transform:uppercase;">Read Our Blog</a>
+        <div class="contact-info-card" style="margin-top:20px;">
+          <h3 style="font-size:1rem; margin-bottom:10px;">Prefer to talk it through?</h3>
+          <p style="font-size:0.9rem; margin-bottom:16px;">Book a call directly — <span class="needs-input">NEEDS CLIENT INPUT: scheduling link (e.g. Calendly)</span>. Until then, email us and we'll set up a time.</p>
+          <a href="mailto:fahad@sparkflow.agency?subject=Consultation%20Request" class="btn btn-outline" style="width:100%;">Book a Call</a>
         </div>
       </div>
+
     </div>
-  </div>
+  </section>
 
-</div>
-
-<!-- FAQ STRIP -->
-<div class="faq-strip reveal">
-  <h2>Common Questions</h2>
-  <div class="faq-grid">
-    <div class="faq-item"><div class="faq-q">How quickly will you get back to me? <span class="faq-icon">+</span></div><div class="faq-a">Within 24 hours, usually much faster. We're a small team and we read every message ourselves — no autoresponders, no ticketing systems.</div></div>
-    <div class="faq-item"><div class="faq-q">Do you work with businesses outside your country? <span class="faq-icon">+</span></div><div class="faq-a">Yes. SparkFlow is remote-first and we work with clients everywhere. Our tools, platforms and communication are all fully online.</div></div>
-    <div class="faq-item"><div class="faq-q">What's the minimum budget to work with you? <span class="faq-icon">+</span></div><div class="faq-a">Our plans start at $1,200/month. For paid ad campaigns we recommend at least $2,000/month in ad spend on top of that. If your budget is smaller, get in touch anyway — we'll be honest about what's realistic.</div></div>
-    <div class="faq-item"><div class="faq-q">Can I get the free AI audit without signing up? <span class="faq-icon">+</span></div><div class="faq-a">Yes. The AI audit is completely free, no credit card required, and takes about 2 minutes. You'll get a full personalised report on your marketing with no obligation.</div></div>
-    <div class="faq-item"><div class="faq-q">Is there a long-term contract? <span class="faq-icon">+</span></div><div class="faq-a">There's an initial 3-month onboarding period, then it's rolling monthly. After month 3 you can scale up, scale down, or leave — no penalties.</div></div>
-    <div class="faq-item"><div class="faq-q">Who will actually be working on my account? <span class="faq-icon">+</span></div><div class="faq-a">Fahad and Yasir. Not a junior account manager or a freelancer we've never met. You get direct access to both founders on every engagement.</div></div>
-  </div>
-</div>
+</main>
 
 <footer>
-  <div class="foot-top">
-    <div>
-      <a href="sparkflow.html" class="foot-logo">Spark<span>Flow</span></a>
-      <div class="foot-tagline">AI-powered marketing at the speed of ambition.</div>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-dot"></span>Spark<span>Flow</span></a>
+        <p class="footer-blurb">We build products, secure infrastructure, and ship AI that actually understands your business — full-stack development, hands-on security engineering, and applied AI under one roof.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="web-mobile-apps.html">Web And Mobile Apps</a></li>
+          <li><a href="cloud-security.html">Cloud &amp; Security</a></li>
+          <li><a href="ai-services.html">AI Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:fahad@sparkflow.agency">fahad@sparkflow.agency</a></li>
+          <li><span class="needs-input">NEEDS INPUT — phone</span></li>
+          <li><span class="needs-input">NEEDS INPUT — LinkedIn</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="foot-cols">
-      <div class="fc"><h4>Company</h4><ul><li><a href="sparkflow.html#about">About Us</a></li><li><a href="work.html">Our Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div class="fc"><h4>Product</h4><ul><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="sparkflow.html#ai-power">AI Engine</a></li></ul></div>
-      <div class="fc"><h4>Resources</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
-    </div>
-  </div>
-  <div class="foot-bottom">
-    <div class="foot-copy">© 2025 SparkFlow Marketing. All rights reserved.</div>
-    <div class="soc-row">
-      <a href="#" class="soc">𝕏</a><a href="#" class="soc">in</a><a href="#" class="soc">ig</a>
+    <div class="footer-bottom">
+      <span>© 2026 SparkFlow. All rights reserved.</span>
+      <a href="privacy.html">Privacy Policy</a>
     </div>
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  const cur=document.getElementById('cur'),ring=document.getElementById('ring');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
-  (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
-  document.querySelectorAll('a,button,.faq-item,.info-card').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2)';cur.style.background='var(--orange)';});
-    el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';cur.style.background='var(--lime)';});
-  });
-  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.07});
-  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-  function toggleChip(el){el.classList.toggle('selected');}
-  async function handleSubmit(){
-    const firstName=document.getElementById('fname').value.trim();
-    const lastName=document.getElementById('lname').value.trim();
-    const email=document.getElementById('email').value.trim();
-    const company=document.getElementById('company').value.trim();
-    const website=document.getElementById('website').value.trim();
-    const message=document.getElementById('message').value.trim();
-    const services=[...document.querySelectorAll('.chip.selected')].map(c=>c.textContent.trim());
-
-    if(!firstName||!email){alert('Please fill in your name and email.');return;}
-    if(!message||message.length<10){alert('Please enter a message (at least 10 characters).');return;}
-
-    const btn=document.getElementById('submit-btn');
-    btn.textContent='Sending...';btn.disabled=true;
-
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ firstName, lastName, email, company, website, services, message }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.errors?.[0]?.msg || data.error || 'Submission failed');
-      document.getElementById('form-content').style.display='none';
-      document.getElementById('success-state').classList.add('show');
-    } catch(err) {
-      btn.textContent='Send Message →';
-      btn.disabled=false;
-      alert(err.message || 'Something went wrong. Please try again.');
-    }
-  }
-  document.querySelectorAll('.faq-item').forEach(item=>{
-    item.querySelector('.faq-q').addEventListener('cl
+<script src="js/main.js"></script>
+</body>
+</html>
