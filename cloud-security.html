@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Cabinet+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -82,7 +82,7 @@
     <div class="container">
       <div class="eyebrow">Cloud &amp; Security</div>
       <h1 style="font-size:clamp(2rem,4vw,3rem);">Real, hands-on security engineering — not checklist audits.</h1>
-      <p class="lead">This is our differentiator: we deploy the SIEMs, write the detection rules, run the penetration tests, and investigate the incidents ourselves — not a compliance form filled out on your behalf.</p>
+      <p class="lead">We deploy the SIEMs, write the detection rules, and run the tests ourselves — not a compliance form filled out on your behalf.</p>
     </div>
   </section>
 
@@ -100,38 +100,38 @@
           <tbody>
             <tr id="siem-deployment">
               <td>SIEM Design &amp; Deployment</td>
-              <td>Building SIEM stacks (Wazuh, OpenSearch/ELK) from scratch — single-node or multi-node, cloud or fully air-gapped for high-security environments.</td>
-              <td>Deployed, hardened SIEM environment with dashboards, RBAC, and TLS</td>
+              <td>Wazuh / OpenSearch stacks built from scratch — single-node or multi-node, cloud or air-gapped.</td>
+              <td>Hardened SIEM with dashboards, RBAC, and TLS</td>
             </tr>
             <tr id="detection-engineering">
               <td>Custom Detection Engineering</td>
-              <td>Writing custom detection rules mapped to MITRE ATT&amp;CK — brute force, privilege escalation, file integrity monitoring, persistence, recon, web attacks (SQLi/XSS).</td>
-              <td>Custom rule set + documentation + test validation</td>
+              <td>Detection rules mapped to MITRE ATT&amp;CK — brute force, privilege escalation, FIM, persistence, web attacks.</td>
+              <td>Rule set + documentation + validation</td>
             </tr>
             <tr id="penetration-testing">
               <td>Penetration Testing<br>(Web &amp; Mobile)</td>
-              <td>Controlled ethical hacking engagements against web applications and Android devices — vulnerability discovery, exploitation, reverse shell demonstrations.</td>
-              <td>Full pentest report with findings, risk ratings, remediation steps</td>
+              <td>Controlled ethical hacking against web apps and Android devices, including exploitation and reverse shells.</td>
+              <td>Pentest report with findings and remediation</td>
             </tr>
             <tr id="dfir">
               <td>Digital Forensics &amp; Incident Response</td>
-              <td>Post-breach investigation covering system logs, memory dumps, disk images, network traffic, and email artifacts.</td>
-              <td>Forensic investigation report with root cause and timeline</td>
+              <td>Post-breach investigation across logs, memory, disk images, network, and email.</td>
+              <td>Forensic report with root cause and timeline</td>
             </tr>
             <tr id="osint">
               <td>OSINT &amp; Attack Surface Assessment</td>
-              <td>Passive reconnaissance to map an organization's public exposure before attackers do.</td>
-              <td>Exposure report + risk-prioritized recommendations</td>
+              <td>Passive reconnaissance to map public exposure before attackers do.</td>
+              <td>Exposure report + prioritized recommendations</td>
             </tr>
             <tr id="platform-integration">
               <td>Security Platform Integration</td>
-              <td>Custom module/pipeline development connecting SOAR/DFIR/case-management tools — e.g. malware sandbox integrations, evidence chain-of-custody workflows.</td>
-              <td>Working integration + technical documentation</td>
+              <td>Custom pipelines connecting SOAR/DFIR/case-management tools — sandbox integrations, chain-of-custody workflows.</td>
+              <td>Working integration + documentation</td>
             </tr>
             <tr id="cloud-infra-security">
               <td>Cloud &amp; Infrastructure Security</td>
-              <td>Docker/container security hardening, secure deployment architecture, infrastructure-as-code practices.</td>
-              <td>Hardened deployment + configuration audit</td>
+              <td>Container hardening, secure deployment architecture, infrastructure-as-code.</td>
+              <td>Hardened deployment + config audit</td>
             </tr>
           </tbody>
         </table>
@@ -151,74 +151,74 @@
           <div class="cs-label">SIEM Deployment</div>
           <h3>Multi-Node Air-Gapped Wazuh SIEM Deployment</h3>
           <div class="cs-body">
-            <div><div class="cs-label">Problem</div><p>A high-security environment needed full SIEM coverage without any connection to the internet or external infrastructure.</p></div>
-            <div><div class="cs-label">What we built</div><p>A fully offline, multi-node Wazuh architecture across distributed virtual machines, with static IP infrastructure, offline dependency management, and custom packaging workflows.</p></div>
+            <div><div class="cs-label">Problem</div><p>A high-security environment needed full SIEM coverage with zero internet connectivity.</p></div>
+            <div><div class="cs-label">What we built</div><p>A fully offline, multi-node Wazuh architecture with static IPs, offline dependency management, and custom packaging.</p></div>
           </div>
           <div class="tech-tags"><span class="tech-tag">Wazuh</span><span class="tech-tag">Multi-node</span><span class="tech-tag">Air-gapped</span></div>
-          <div class="cs-outcome"><strong>Outcome:</strong> a distributed SIEM running with zero external dependencies, built for environments where cloud connectivity isn't an option.</div>
+          <div class="cs-outcome"><strong>Outcome:</strong> a distributed SIEM with zero external dependencies.</div>
         </div>
 
         <div class="case-study reveal">
           <div class="cs-label">Detection Engineering</div>
           <h3>Custom Wazuh Detection Rules</h3>
           <div class="cs-body">
-            <div><div class="cs-label">Problem</div><p>Default SIEM rule sets don't cover the specific attack techniques an organization actually needs to detect.</p></div>
-            <div><div class="cs-label">What we built</div><p>Detection logic for SSH brute force, privilege escalation, file integrity monitoring, malware/offensive tool execution, persistence mechanisms, recon/port scanning, rootkit/kernel threats, and web attacks — with MITRE ATT&amp;CK mapping and wazuh-logtest validation.</p></div>
+            <div><div class="cs-label">Problem</div><p>Default SIEM rules don't cover the techniques an organization actually needs to detect.</p></div>
+            <div><div class="cs-label">What we built</div><p>Detection logic for brute force, privilege escalation, FIM, persistence, recon, and web attacks — MITRE ATT&amp;CK-mapped and validated with wazuh-logtest.</p></div>
           </div>
           <div class="tech-tags"><span class="tech-tag">Wazuh</span><span class="tech-tag">MITRE ATT&amp;CK</span><span class="tech-tag">wazuh-logtest</span></div>
-          <div class="cs-outcome"><strong>Outcome:</strong> a validated, ATT&amp;CK-mapped rule set covering the full attack lifecycle, not just default signatures.</div>
+          <div class="cs-outcome"><strong>Outcome:</strong> a validated rule set covering the full attack lifecycle, not just default signatures.</div>
         </div>
 
         <div class="case-study reveal">
           <div class="cs-label">SIEM Deployment</div>
           <h3>OpenSearch SIEM Lab Build</h3>
           <div class="cs-body">
-            <div><div class="cs-label">Problem</div><p>Need for a self-hosted SIEM lab with proper access control and secure log shipping, not just a default install.</p></div>
-            <div><div class="cs-label">What we built</div><p>Single-node OpenSearch deployment via Docker Compose with HTTPS/self-signed SSL, Filebeat log shipping, custom RBAC roles under least-privilege principles, and Python-based (opensearch-py) index migration tooling.</p></div>
+            <div><div class="cs-label">Problem</div><p>Needed a self-hosted SIEM lab with real access control, not a default install.</p></div>
+            <div><div class="cs-label">What we built</div><p>Single-node OpenSearch via Docker Compose with self-signed TLS, Filebeat shipping, least-privilege RBAC, and Python-based index migration.</p></div>
           </div>
           <div class="tech-tags"><span class="tech-tag">OpenSearch</span><span class="tech-tag">Docker Compose</span><span class="tech-tag">Filebeat</span><span class="tech-tag">Python</span></div>
-          <div class="cs-outcome"><strong>Outcome:</strong> a hardened, least-privilege SIEM lab with reproducible, script-driven index management.</div>
+          <div class="cs-outcome"><strong>Outcome:</strong> a hardened, least-privilege lab with reproducible, script-driven index management.</div>
         </div>
 
         <div class="case-study reveal">
           <div class="cs-label">Platform Integration</div>
           <h3>IRIS + Malware Sandbox Integration (iris_oam_module)</h3>
           <div class="cs-body">
-            <div><div class="cs-label">Problem</div><p>Analysts needed to manually move suspicious files between an incident response platform and a malware sandbox — slow, and breaking the chain of custody.</p></div>
-            <div><div class="cs-label">What we built</div><p>A custom pipeline module integrating an OAM malware sandbox directly into the DFIR-IRIS incident response platform, letting analysts upload files and receive full sandbox reports — file hashes, AV verdicts, MITRE ATT&amp;CK techniques, TTP signatures — with a forensically correct chain-of-custody workflow.</p></div>
+            <div><div class="cs-label">Problem</div><p>Analysts moved suspicious files between the IR platform and sandbox by hand, breaking chain of custody.</p></div>
+            <div><div class="cs-label">What we built</div><p>A pipeline module integrating an OAM sandbox into DFIR-IRIS — upload a file, get hashes, AV verdicts, and ATT&amp;CK techniques back, with custody preserved.</p></div>
           </div>
           <div class="tech-tags"><span class="tech-tag">DFIR-IRIS</span><span class="tech-tag">Malware Sandbox</span><span class="tech-tag">MITRE ATT&amp;CK</span></div>
-          <div class="cs-outcome"><strong>Outcome:</strong> sandbox analysis directly inside the IR platform analysts already work in, with custody integrity preserved end-to-end.</div>
+          <div class="cs-outcome"><strong>Outcome:</strong> sandbox analysis inside the IR platform analysts already use, custody intact end-to-end.</div>
         </div>
 
         <div class="case-study reveal">
           <div class="cs-label">Penetration Testing</div>
           <h3>Android Device Penetration Testing</h3>
           <div class="cs-body">
-            <div><div class="cs-label">Problem</div><p>Need to validate real-world exploitability of Android device vulnerabilities under controlled, ethical conditions.</p></div>
-            <div><div class="cs-label">What we built</div><p>An ethical hacking engagement demonstrating Android vulnerabilities using Metasploit and Kali Linux, including reverse shells and device information gathering.</p></div>
+            <div><div class="cs-label">Problem</div><p>Needed to validate real-world exploitability of Android vulnerabilities, ethically.</p></div>
+            <div><div class="cs-label">What we built</div><p>An ethical hacking engagement using Metasploit and Kali Linux, including reverse shells and device info gathering.</p></div>
           </div>
           <div class="tech-tags"><span class="tech-tag">Metasploit</span><span class="tech-tag">Kali Linux</span><span class="tech-tag">Android</span></div>
-          <div class="cs-outcome"><strong>Outcome:</strong> concrete, demonstrated proof of exploitability — not just a theoretical vulnerability list.</div>
+          <div class="cs-outcome"><strong>Outcome:</strong> demonstrated proof of exploitability, not just a theoretical list.</div>
         </div>
 
         <div class="case-study reveal">
           <div class="cs-label">DFIR</div>
           <h3>Digital Forensics Investigation of a Compromised Linux System</h3>
           <div class="cs-body">
-            <div><div class="cs-label">Problem</div><p>A Linux system showed signs of compromise and needed a full root-cause investigation.</p></div>
-            <div><div class="cs-label">What we built</div><p>A full diagnostic forensics analysis covering unauthorized access detection and malicious activity identification across logs, memory, disk images, network traffic, and email.</p></div>
+            <div><div class="cs-label">Problem</div><p>A Linux system showed signs of compromise, needing a full root-cause investigation.</p></div>
+            <div><div class="cs-label">What we built</div><p>A full forensic analysis across logs, memory, disk images, network traffic, and email.</p></div>
           </div>
           <div class="tech-tags"><span class="tech-tag">Memory Forensics</span><span class="tech-tag">Disk Imaging</span><span class="tech-tag">Log Analysis</span></div>
-          <div class="cs-outcome"><strong>Outcome:</strong> a complete incident timeline and root cause, reconstructed across every relevant artifact source.</div>
+          <div class="cs-outcome"><strong>Outcome:</strong> a complete incident timeline and root cause, reconstructed across every artifact source.</div>
         </div>
 
         <div class="case-study reveal">
           <div class="cs-label">OSINT</div>
           <h3>Website Reconnaissance (OSINT-Based Security Assessment)</h3>
           <div class="cs-body">
-            <div><div class="cs-label">Problem</div><p>Organizations often don't know what an attacker can already see about them from public sources alone.</p></div>
-            <div><div class="cs-label">What we built</div><p>A passive reconnaissance project mapping a target's public attack surface using OSINT methods — no active scanning, no touching the target's systems.</p></div>
+            <div><div class="cs-label">Problem</div><p>Organizations rarely know what an attacker can already see from public sources alone.</p></div>
+            <div><div class="cs-label">What we built</div><p>A passive reconnaissance project mapping public attack surface — no active scanning, no touching target systems.</p></div>
           </div>
           <div class="tech-tags"><span class="tech-tag">OSINT</span><span class="tech-tag">Passive Recon</span></div>
           <div class="cs-outcome"><strong>Outcome:</strong> a clear picture of public exposure, gathered entirely from open sources.</div>
@@ -242,7 +242,7 @@
     <div class="footer-grid">
       <div>
         <a href="index.html" class="logo"><span class="logo-dot"></span>Spark<span>Flow</span></a>
-        <p class="footer-blurb">We build products, secure infrastructure, and ship AI that actually understands your business — full-stack development, hands-on security engineering, and applied AI under one roof.</p>
+        <p class="footer-blurb">Web and mobile products, hands-on security engineering, and applied AI — under one roof.</p>
       </div>
       <div class="footer-col">
         <h4>Pages</h4>

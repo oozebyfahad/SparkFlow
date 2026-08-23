@@ -10,14 +10,14 @@
   --bg-elevated-2: #1a1a1a;
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #F2F2ED;
-  --text-muted: #9B9B9B;
-  --text-dim: #6B6B6B;
+  --text: #F5F5F2;
+  --text-muted: #ABABAB;
+  --text-dim: #757575;
   --accent: #C8FF00;
   --accent-dim: rgba(200, 255, 0, 0.12);
   --warn: #FFB020;
   --font-display: 'Syne', sans-serif;
-  --font-body: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --container: 1240px;
   --radius: 14px;
@@ -35,9 +35,10 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection { background: var(--accent); color: var(--bg); }
@@ -169,13 +170,13 @@ p { margin: 0 0 16px; color: var(--text-muted); }
 /* ─── Hero ────────────────────────────────────────────────── */
 .hero { position: relative; padding: 110px 0 100px; overflow: hidden; }
 .hero-grid-bg {
-  position: absolute; inset: 0; z-index: 0; opacity: 0.5;
+  position: absolute; inset: 0; z-index: 0; opacity: 0.3;
   background-image:
     linear-gradient(var(--border) 1px, transparent 1px),
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, black 40%, transparent 90%);
-  animation: gridDrift 30s linear infinite;
+  animation: gridDrift 40s linear infinite;
 }
 @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 56px 56px; } }
 .hero-glow {
@@ -183,11 +184,9 @@ p { margin: 0 0 16px; color: var(--text-muted); }
   width: 900px; height: 500px; background: radial-gradient(closest-side, var(--accent-dim), transparent);
   z-index: 0; pointer-events: none;
 }
-.hero-node { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); z-index: 0; animation: pulse 3s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.6); } }
 
-.hero-inner { position: relative; z-index: 1; max-width: 900px; }
-.hero h1 { margin-bottom: 24px; }
+.hero-inner { position: relative; z-index: 1; max-width: 820px; }
+.hero h1 { margin-bottom: 22px; }
 .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
 
 /* ─── Pillars ─────────────────────────────────────────────── */
