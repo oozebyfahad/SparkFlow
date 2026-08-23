@@ -1,17 +1,10 @@
 const { Resend } = require('resend');
 
-if (!process.env.RESEND_API_KEY) {
-  throw new Error('Missing RESEND_API_KEY environment variable');
-}
-
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const FROM_ADDRESS = process.env.EMAIL_FROM || 'SparkFlow <hello@sparkflow.agency>';
 const TEAM_EMAIL = process.env.TEAM_EMAIL || 'team@sparkflow.agency';
 
-/**
- * Send a contact form notification to the SparkFlow team.
- */
 async function sendContactNotification({ firstName, lastName, email, company, website, services, message }) {
   const servicesList = Array.isArray(services) && services.length
     ? services.map(s => `<li>${s}</li>`).join('')
@@ -36,9 +29,6 @@ async function sendContactNotification({ firstName, lastName, email, company, we
   });
 }
 
-/**
- * Send a confirmation email to the person who submitted the contact form.
- */
 async function sendContactConfirmation({ firstName, email }) {
   return resend.emails.send({
     from: FROM_ADDRESS,
@@ -49,14 +39,11 @@ async function sendContactConfirmation({ firstName, email }) {
       <p>We've received your message and one of the SparkFlow team will be in touch within 1 business day.</p>
       <p>In the meantime, feel free to explore our work at <a href="https://sparkflow.agency/work.html">sparkflow.agency</a>.</p>
       <br/>
-      <p>— Fahad & Yasir<br/>SparkFlow Marketing</p>
+      <p>— The SparkFlow Team</p>
     `,
   });
 }
 
-/**
- * Send a newsletter welcome email.
- */
 async function sendNewsletterWelcome({ email }) {
   return resend.emails.send({
     from: FROM_ADDRESS,

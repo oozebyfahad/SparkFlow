@@ -1284,19 +1284,9 @@
     <li><a href="contact.html">Contact</a></li>
   </ul>
   <div style="display:flex; align-items:center; gap:10px;">
-    <a href="dashboard.html" class="client-login-btn">
-      <span class="client-login-dot"></span>
-      Client Login
-    </a>
     <a href="#contact" class="nav-cta">Get Started →</a>
   </div>
 </nav>
-
-<!-- FLOATING CLIENT PORTAL BUTTON -->
-<a href="dashboard.html" class="floating-portal" id="floating-portal">
-  <span style="font-size:1rem;">📊</span>
-  <span class="fp-text">Client Portal</span>
-</a>
 
 <!-- HERO -->
 <section class="hero">
@@ -2221,16 +2211,6 @@
     });
   });
 
-  // Floating client portal — show after scrolling past hero
-  const floatingPortal = document.getElementById('floating-portal');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 500) {
-      floatingPortal.classList.add('show');
-    } else {
-      floatingPortal.classList.remove('show');
-    }
-  });
-
   // Scroll fade-in — sections visible by default, animate if JS runs
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -2259,7 +2239,7 @@
     this.disabled = true;
 
     try {
-      const res = await fetch('http://localhost:3001/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

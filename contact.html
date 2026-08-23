@@ -171,7 +171,6 @@
     <li><a href="contact.html" class="active">Contact</a></li>
   </ul>
   <div class="nav-right">
-    <a href="dashboard.html" class="client-btn"><span class="client-dot"></span>Client Login</a>
     <a href="contact.html" class="nav-cta">Get Started →</a>
   </div>
 </nav>
@@ -313,7 +312,7 @@
     <div class="foot-cols">
       <div class="fc"><h4>Company</h4><ul><li><a href="sparkflow.html#about">About Us</a></li><li><a href="work.html">Our Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div class="fc"><h4>Product</h4><ul><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="sparkflow.html#ai-power">AI Engine</a></li></ul></div>
-      <div class="fc"><h4>Resources</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="dashboard.html">Client Login</a></li></ul></div>
+      <div class="fc"><h4>Resources</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
     </div>
   </div>
   <div class="foot-bottom">
@@ -352,7 +351,7 @@
     btn.textContent='Sending...';btn.disabled=true;
 
     try {
-      const res = await fetch('http://localhost:3001/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ firstName, lastName, email, company, website, services, message }),
